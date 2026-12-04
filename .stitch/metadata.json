@@ -4,12 +4,40 @@
   "title": "Landing Aposentadoria — Ferreguete & Gregorio",
   "visibility": "PRIVATE",
   "createTime": "2026-12-04T20:12:25.996778Z",
-  "updateTime": "2026-12-04T20:12:25.996778Z",
+  "updateTime": "2026-12-04T20:17:39.421799Z",
   "projectType": "PROJECT_DESIGN",
   "origin": "MCP",
   "deviceType": "DESKTOP",
-  "designTheme": {},
-  "screens": {},
+  "designSystem": {
+    "name": "assets/c528e21aff254cb0b55ce86783aeb24a",
+    "displayName": "Ferreguete & Gregorio Institucional"
+  },
+  "designTheme": {
+    "colorMode": "LIGHT",
+    "font": "MERRIWEATHER",
+    "headlineFont": "MERRIWEATHER",
+    "bodyFont": "SOURCE_SANS_3",
+    "labelFont": "SOURCE_SANS_3",
+    "roundness": "ROUND_EIGHT",
+    "customColor": "#1b365d",
+    "overridePrimaryColor": "#1b365d",
+    "overrideSecondaryColor": "#1f6f50",
+    "overrideTertiaryColor": "#9a7b4f",
+    "overrideNeutralColor": "#1a202c"
+  },
+  "screens": {
+    "landing-aposentadoria": {
+      "id": "324c5aaf63ee494a962d98626e6854a3",
+      "title": "Ferreguete & Gregorio — Advocacia Previdenciária",
+      "sourceScreen": "projects/3709108187439408964/screens/324c5aaf63ee494a962d98626e6854a3",
+      "htmlCode": "projects/3709108187439408964/files/62923ca19d074b37b9623287196f434e",
+      "screenshot": "projects/3709108187439408964/files/0d5fb07a45ec41d9b1416061043e5a03",
+      "x": 0,
+      "y": 0,
+      "width": 2560,
+      "height": 6052
+    }
+  },
   "metadata": {
     "userRole": "OWNER"
   }

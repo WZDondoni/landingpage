@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ferreguete &amp; Gregorio — Advocacia Previdenciária | ES e PA</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error": "#ba1a1a",
+            "on-secondary-container": "#227152",
+            "on-secondary": "#ffffff",
+            "outline": "#74777f",
+            "on-secondary-fixed": "#002114",
+            "tertiary-fixed-dim": "#e5c18f",
+            "background": "#f9f9ff",
+            "secondary-fixed-dim": "#8ad6b0",
+            "surface-bright": "#f9f9ff",
+            "inverse-primary": "#aec7f7",
+            "on-primary-fixed-variant": "#2e476f",
+            "on-tertiary-fixed-variant": "#5b421c",
+            "on-tertiary-fixed": "#291800",
+            "on-primary-container": "#87a0cd",
+            "tertiary-container": "#49320c",
+            "on-primary": "#ffffff",
+            "on-background": "#161c27",
+            "on-surface": "#161c27",
+            "surface-container": "#e8eeff",
+            "primary-container": "#1b365d",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a",
+            "tertiary": "#301d00",
+            "surface-container-high": "#e3e8f9",
+            "surface-dim": "#d4daea",
+            "surface-variant": "#dde2f3",
+            "primary-fixed-dim": "#aec7f7",
+            "secondary-container": "#a5f3cc",
+            "on-tertiary-container": "#bb9a6b",
+            "on-error": "#ffffff",
+            "primary": "#002046",
+            "inverse-surface": "#2a303d",
+            "on-surface-variant": "#44474e",
+            "on-secondary-fixed-variant": "#005137",
+            "secondary-fixed": "#a5f3cc",
+            "primary-fixed": "#d6e3ff",
+            "on-tertiary": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-container-low": "#f1f3ff",
+            "tertiary-fixed": "#ffddb1",
+            "surface-tint": "#465f88",
+            "inverse-on-surface": "#ecf0ff",
+            "surface": "#f9f9ff",
+            "surface-container-highest": "#dde2f3",
+            "secondary": "#196b4c",
+            "on-primary-fixed": "#001b3d",
+            "outline-variant": "#c4c6cf"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.5rem",
+            "space-md": "1.25rem",
+            "margin": "1.5rem",
+            "gutter": "1.5rem",
+            "space-lg": "2rem",
+            "space-xl": "3.5rem",
+            "space-sm": "0.75rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": [
+              "Merriweather"
+            ],
+            "body-md": [
+              "\"Source Sans 3\""
+            ],
+            "headline-lg": [
+              "Merriweather"
+            ],
+            "body-lg": [
+              "\"Source Sans 3\""
+            ],
+            "headline-md-mobile": [
+              "Merriweather"
+            ],
+            "headline-md": [
+              "Merriweather"
+            ],
+            "label-lg": [
+              "\"Source Sans 3\""
+            ],
+            "headline-sm": [
+              "Merriweather"
+            ],
+            "title-lg": [
+              "Merriweather"
+            ],
+            "body-sm": [
+              "\"Source Sans 3\""
+            ],
+            "label-md": [
+              "\"Source Sans 3\""
+            ]
+          },
+          "fontSize": {
+            "headline-lg-mobile": [
+              "30px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-md": [
+              "18px",
+              {
+                "lineHeight": "29px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg": [
+              "40px",
+              {
+                "lineHeight": "52px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-lg": [
+              "20px",
+              {
+                "lineHeight": "32px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-md-mobile": [
+              "26px",
+              {
+                "lineHeight": "34px",
+                "fontWeight": "700"
+              }
+            ],
+            "headline-md": [
+              "32px",
+              {
+                "lineHeight": "42px",
+                "letterSpacing": "-0.005em",
+                "fontWeight": "700"
+              }
+            ],
+            "label-lg": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "24px",
+              {
+                "lineHeight": "34px",
+                "fontWeight": "700"
+              }
+            ],
+            "title-lg": [
+              "20px",
+              {
+                "lineHeight": "30px",
+                "fontWeight": "700"
+              }
+            ],
+            "body-sm": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-md": [
+              "16px",
+              {
+                "lineHeight": "22px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- 1. Cabeçalho (TopNavBar) -->
+<header class="sticky top-0 z-50 w-full bg-surface-container-lowest shadow-sm">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 md:px-12 py-4 gap-4">
+<a class="flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg p-1 -ml-1" href="#inicio">
+<span class="font-title-lg text-title-lg text-primary font-bold tracking-tight">Ferreguete &amp; Gregorio</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Advocacia Previdenciária · ES e PA</span>
+</a>
+<nav aria-label="Navegação principal" class="hidden md:flex items-center gap-8">
+<a class="text-primary border-b-2 border-primary pb-1 font-label-lg text-label-lg hover:text-primary transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href="#inicio">Início</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href="#servicos">Serviços</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href="#simulador">Simulador</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href="#sobre">Sobre Nós</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href="#contato">Contato</a>
+</nav>
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center justify-center min-h-[54px] px-6 rounded-lg bg-secondary text-on-secondary font-label-lg text-label-lg hover:bg-primary-container transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href="#simulador">
+          Simular Direitos
+        </a>
+</div>
+</div>
+</header>
+<main>
+<!-- 2. Hero Section -->
+<section class="w-full max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-20" id="inicio">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+<!-- Coluna Esquerda: Mensagem Principal -->
+<div class="lg:col-span-7 space-y-6">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-primary font-label-md text-label-md">
+<span aria-hidden="true" class="material-symbols-outlined text-on-tertiary-fixed-variant">balance</span>
+<span>Atendimento dedicado no Espírito Santo e no Pará</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary">
+            Orientação jurídica clara para a sua aposentadoria no INSS
+          </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+            Orientamos moradores do Espírito Santo e do Pará que desejam saber se já podem se aposentar, revisar o valor do benefício ou recorrer de um pedido negado pelo INSS.
+          </p>
+<div class="pt-2 flex flex-col sm:flex-row gap-4">
+<a class="inline-flex items-center justify-center gap-3 min-h-[54px] px-7 rounded-lg bg-secondary text-on-secondary font-label-lg text-label-lg hover:bg-primary-container transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href="#simulador">
+<span>Iniciar Simulador de Direitos</span>
+<span aria-hidden="true" class="material-symbols-outlined">arrow_forward</span>
+</a>
+<a class="inline-flex items-center justify-center min-h-[54px] px-7 rounded-lg bg-surface-container-lowest border-2 border-primary text-primary font-label-lg text-label-lg hover:bg-surface-container-low transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href="#servicos">
+              Conhecer Serviços
+            </a>
+</div>
+</div>
+<!-- Coluna Direita: Cartão Institucional Sóbrio -->
+<div class="lg:col-span-5" id="sobre">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-8 shadow-sm space-y-6">
+<div class="flex items-start gap-4 border-b border-outline-variant pb-5">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center shrink-0 text-primary">
+<span aria-hidden="true" class="material-symbols-outlined">location_on</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Atuação no ES e no PA</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                  Atendimento transparente e acessível para segurados com 53 anos ou mais.
+                </p>
+</div>
+</div>
+<div class="space-y-5">
+<h3 class="font-label-lg text-label-lg text-primary">Como funciona a orientação:</h3>
+<ol class="space-y-4">
+<li class="flex items-start gap-4">
+<span class="w-8 h-8 rounded-full bg-primary-container text-on-primary font-label-md text-label-md flex items-center justify-center shrink-0 mt-0.5">1</span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Responda ao simulador</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Informe sua necessidade principal, idade e estado em poucos cliques.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<span class="w-8 h-8 rounded-full bg-primary-container text-on-primary font-label-md text-label-md flex items-center justify-center shrink-0 mt-0.5">2</span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Análise do seu cenário</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Organizamos as informações essenciais do seu histórico previdenciário.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<span class="w-8 h-8 rounded-full bg-secondary text-on-secondary font-label-md text-label-md flex items-center justify-center shrink-0 mt-0.5">3</span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Atendimento pelo WhatsApp</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Conversa direta e acolhedora com nossa equipe jurídica.</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Seção Curta de Serviços -->
+<section class="w-full max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16 border-t border-outline-variant" id="servicos">
+<div class="max-w-3xl mb-10">
+<h2 class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md text-primary">
+          Como podemos orientar você
+        </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-3">
+          Conheça as principais frentes de orientação previdenciária do escritório Ferreguete &amp; Gregorio.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Serviço 1 -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant p-8 shadow-sm flex flex-col justify-between space-y-4">
+<div class="space-y-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+<span aria-hidden="true" class="material-symbols-outlined">elderly</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Aposentadoria por Idade</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Verificação de idade, tempo de contribuição e regras de transição aplicáveis ao seu histórico.
+            </p>
+</div>
+</article>
+<!-- Serviço 2 -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant p-8 shadow-sm flex flex-col justify-between space-y-4">
+<div class="space-y-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+<span aria-hidden="true" class="material-symbols-outlined">calculate</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Revisão de Valores</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Análise técnica da carta de concessão e de períodos que possam não ter sido considerados no cálculo.
+            </p>
+</div>
+</article>
+<!-- Serviço 3 -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant p-8 shadow-sm flex flex-col justify-between space-y-4">
+<div class="space-y-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+<span aria-hidden="true" class="material-symbols-outlined">gavel</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Benefício Negado</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Orientação sobre recursos administrativos no INSS ou medidas cabíveis após o indeferimento.
+            </p>
+</div>
+</article>
+<!-- Serviço 4 -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant p-8 shadow-sm flex flex-col justify-between space-y-4">
+<div class="space-y-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+<span aria-hidden="true" class="material-symbols-outlined">accessibility_new</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">BPC / LOAS</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Avaliação dos critérios legais para idosos ou pessoas com deficiência que buscam o benefício assistencial.
+            </p>
+</div>
+</article>
+<!-- Serviço 5 -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant p-8 shadow-sm flex flex-col justify-between space-y-4 md:col-span-2 lg:col-span-2">
+<div class="space-y-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+<span aria-hidden="true" class="material-symbols-outlined">medical_services</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Auxílios do INSS</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+              Esclarecimentos sobre pedidos de auxílio por incapacidade temporária e demais benefícios previdenciários.
+            </p>
+</div>
+</article>
+</div>
+</section>
+<!-- 4. Simulador de Direitos em Destaque -->
+<section class="w-full bg-surface-container-low py-14 md:py-20 border-t border-outline-variant" id="simulador">
+<div class="max-w-4xl mx-auto px-6 md:px-12">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 sm:p-10 shadow-sm space-y-8">
+<!-- Cabeçalho do Simulador e Barra de Progresso -->
+<div class="space-y-4">
+<div class="flex items-center justify-between gap-4">
+<span class="font-label-lg text-label-lg text-primary" id="simulador-step-label">Passo 1 de 3</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Simulador Gratuito de Orientação</span>
+</div>
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="33" class="w-full h-3 bg-surface-container-high rounded-full overflow-hidden" role="progressbar">
+<div class="h-full bg-secondary rounded-full transition-all duration-300" id="simulador-progress-bar" style="width: 33.33%;"></div>
+</div>
+</div>
+<div class="space-y-2">
+<h2 class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md text-primary">
+              Simulador de Direitos Previdenciários
+            </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+              Responda a poucas perguntas para organizar as informações do seu caso antes do atendimento.
+            </p>
+</div>
+<!-- Pergunta em Destaque (Passo 1) -->
+<div class="space-y-5" id="step-1-content">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+              1. Qual é a sua principal necessidade hoje?
+            </h3>
+<div aria-label="Qual é a sua principal necessidade hoje?" class="grid grid-cols-1 gap-4" role="radiogroup">
+<button class="sim-option text-left min-h-[54px] px-6 py-4 rounded-lg border-2 border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg hover:border-primary hover:bg-surface-container-low transition-colors duration-200 flex items-center justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-option="Quero saber se já posso me aposentar" type="button">
+<span>Quero saber se já posso me aposentar</span>
+<span aria-hidden="true" class="material-symbols-outlined text-outline sim-check">radio_button_unchecked</span>
+</button>
+<button class="sim-option text-left min-h-[54px] px-6 py-4 rounded-lg border-2 border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg hover:border-primary hover:bg-surface-container-low transition-colors duration-200 flex items-center justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-option="Quero revisar o valor do meu benefício" type="button">
+<span>Quero revisar o valor do meu benefício</span>
+<span aria-hidden="true" class="material-symbols-outlined text-outline sim-check">radio_button_unchecked</span>
+</button>
+<button class="sim-option text-left min-h-[54px] px-6 py-4 rounded-lg border-2 border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg hover:border-primary hover:bg-surface-container-low transition-colors duration-200 flex items-center justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-option="Tive um benefício negado pelo INSS" type="button">
+<span>Tive um benefício negado pelo INSS</span>
+<span aria-hidden="true" class="material-symbols-outlined text-outline sim-check">radio_button_unchecked</span>
+</button>
+<button class="sim-option text-left min-h-[54px] px-6 py-4 rounded-lg border-2 border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg hover:border-primary hover:bg-surface-container-low transition-colors duration-200 flex items-center justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-option="BPC/LOAS ou Auxílios do INSS" type="button">
+<span>BPC/LOAS ou Auxílios do INSS</span>
+<span aria-hidden="true" class="material-symbols-outlined text-outline sim-check">radio_button_unchecked</span>
+</button>
+</div>
+</div>
+<!-- Prévia Visual Limpa dos Próximos Passos -->
+<div class="rounded-lg bg-surface-container-low border border-outline-variant p-5 space-y-3">
+<p class="font-label-md text-label-md text-primary">Próximos passos simples:</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div class="flex items-center gap-3 text-on-surface-variant font-body-md text-body-md">
+<span aria-hidden="true" class="material-symbols-outlined text-on-tertiary-fixed-variant">person_check</span>
+<span>2. Idade (53+ anos) e Estado (Espírito Santo ou Pará)</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant font-body-md text-body-md">
+<span aria-hidden="true" class="material-symbols-outlined text-on-tertiary-fixed-variant">summarize</span>
+<span>3. Resumo da sua situação</span>
+</div>
+</div>
+</div>
+<!-- Rodapé do Cartão do Simulador -->
+<div class="pt-4 border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-2 text-on-surface-variant font-body-md text-body-md">
+<span aria-hidden="true" class="material-symbols-outlined text-secondary">chat</span>
+<span>Ação final: <strong class="text-on-surface font-semibold">Falar com uma advogada</strong></span>
+</div>
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-3 min-h-[54px] px-8 rounded-lg bg-secondary text-on-secondary font-label-lg text-label-lg hover:bg-primary-container transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="btn-next-step" type="button">
+<span>Continuar para o próximo passo</span>
+<span aria-hidden="true" class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<!-- Mensagem de confirmação interativa -->
+<div class="hidden rounded-lg bg-secondary-container/40 border border-secondary p-5 text-on-secondary-fixed font-body-md text-body-md" id="simulador-feedback" role="status">
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- 5. Rodapé Institucional (Footer) -->
+<footer class="w-full bg-surface-container-low border-t border-outline-variant" id="contato">
+<div class="w-full max-w-7xl mx-auto px-6 md:px-12 py-12 flex flex-col gap-8">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+<div class="space-y-2">
+<p class="font-title-lg text-title-lg text-primary font-bold">Ferreguete &amp; Gregorio — Advocacia Previdenciária</p>
+<p class="font-body-md text-body-md text-on-surface">
+            Espírito Santo (ES): <strong class="font-semibold">(27) 99702-9225</strong> · Pará (PA): <strong class="font-semibold">(94) 99119-1037</strong>
+</p>
+<p class="font-label-lg text-label-lg text-secondary">
+            O atendimento é realizado por WhatsApp.
+          </p>
+</div>
+<div class="flex flex-wrap gap-x-6 gap-y-3">
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href="#inicio">Política de Privacidade</a>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href="#inicio">Termos de Uso</a>
+<span class="text-primary font-label-md text-label-md">Atendimento WhatsApp ES/PA</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm">(27) 3000-0000 | (91) 3000-0000</span>
+</div>
+</div>
+<div class="pt-6 border-t border-outline-variant flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          © 2025 Ferreguete &amp; Gregorio Advocacia Previdenciária. Atendimento no Espírito Santo e Pará. Em conformidade com o Estatuto da OAB.
+        </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Conteúdo meramente informativo, em conformidade com o Provimento 205/2021 da OAB.
+        </p>
+</div>
+</div>
+</footer>
+<script>
+    (function () {
+      const options = document.querySelectorAll('.sim-option');
+      const nextBtn = document.getElementById('btn-next-step');
+      const feedback = document.getElementById('simulador-feedback');
+      let selectedOption = null;
+
+      options.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          options.forEach(function (item) {
+            item.classList.remove('border-secondary', 'bg-surface-container-low');
+            item.classList.add('border-outline-variant', 'bg-surface-container-lowest');
+            const icon = item.querySelector('.sim-check');
+            if (icon) {
+              icon.textContent = 'radio_button_unchecked';
+              icon.classList.remove('text-secondary');
+              icon.classList.add('text-outline');
+            }
+          });
+
+          btn.classList.remove('border-outline-variant', 'bg-surface-container-lowest');
+          btn.classList.add('border-secondary', 'bg-surface-container-low');
+          const activeIcon = btn.querySelector('.sim-check');
+          if (activeIcon) {
+            activeIcon.textContent = 'check_circle';
+            activeIcon.classList.remove('text-outline');
+            activeIcon.classList.add('text-secondary');
+          }
+
+          selectedOption = btn.getAttribute('data-option');
+          feedback.classList.add('hidden');
+        });
+      });
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          feedback.classList.remove('hidden');
+          if (!selectedOption) {
+            feedback.textContent = 'Por favor, selecione uma das opções acima para continuar com a organização do seu atendimento.';
+          } else {
+            feedback.textContent = 'Opção registrada: "' + selectedOption + '". Para prosseguir com a análise do seu cenário (Passo 2 e 3), entre em contato pelo WhatsApp do escritório: ES (27) 99702-9225 ou PA (94) 99119-1037.';
+          }
+        });
+      }
+    })();
+  </script>
+</body></html>
