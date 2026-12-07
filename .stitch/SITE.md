@@ -10,8 +10,9 @@
 
 ## Roadmap
 1. [x] Landing principal com hero, serviços e Simulador de Direitos — gerada no Stitch e integrada em `site/public/` (primeiro baton concluído; sem Google Tag nem lógica do WhatsApp).
-2. [ ] Prompt final no Antigravity: adicionar Google Tag (`G-C5B13WDPXH` + `AW-17741704164`, sem iframe) e lógica do botão final do Simulador (`AW-17741704164/HFrPCLuf5MAdEOTX84tC` com `event_callback` + fallback de 800 ms antes de abrir WhatsApp ES/PA) + teste no Tag Assistant e GA4 em tempo real.
-3. [ ] Publicar em endereço de teste, apontar `www.ferreguetegregorio.adv.br`, validar a conversão em 24 a 48h, e só então criar a campanha de Pesquisa.
+2. [x] Google Tag (`G-C5B13WDPXH` + `AW-17741704164`, sem iframe) e lógica do botão final do Simulador (`AW-17741704164/HFrPCLuf5MAdEOTX84tC` com `event_callback` + fallback de 800 ms antes de abrir WhatsApp ES/PA) implementados em `site/public/index.html` e `site/public/landing-aposentadoria.html`.
+3. [ ] Teste no Tag Assistant + GA4 em tempo real, antes de apontar o domínio.
+4. [ ] Publicar em endereço de teste, apontar `www.ferreguetegregorio.adv.br`, validar a conversão em 24 a 48h, e só então criar a campanha de Pesquisa.
 
 ## Conteúdo que não pode ser inventado
 Serviços: aposentadoria por idade, revisão de valores, benefício negado,
