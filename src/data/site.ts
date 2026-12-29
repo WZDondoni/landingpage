@@ -34,6 +34,26 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface PartnerProfile {
+  id: string;
+  number: string;
+  name: string;
+  shortName: string;
+  role: string;
+  oab: string;
+  uf: StateCode;
+  cityLabel: string;
+  graduationYear: string;
+  institution: string;
+  postGrad: string;
+  casesCount: string;
+  casesLabel: string;
+  bio: string[];
+  focusAreas: string[];
+  imageSrc: string;
+  imageAlt: string;
+}
+
 export const SITE = {
   url: "https://www.ferreguetegregorio.adv.br",
   brandName: "Ferreguete & Gregório",
@@ -45,6 +65,8 @@ export const SITE = {
   foundedYear: "2018",
   instagramHandle: "@ferreguetegregorio",
   instagramUrl: "https://www.instagram.com/ferreguetegregorio/",
+  facebookHandle: "/ferreguetegregorio",
+  facebookUrl: "https://www.facebook.com/ferreguetegregorio",
   oabNotice:
     "Conteúdo meramente informativo, em conformidade com o Provimento 205/2021 da OAB.",
   whatsappNotice: "O atendimento é realizado por WhatsApp.",
@@ -182,6 +204,62 @@ export const PROOF_FACTS = [
       "Experiência com quem contribuiu na cidade e com trabalhadores rurais que precisam comprovar o tempo no campo.",
   },
 ] as const;
+
+// DADOS FICTÍCIOS DE FORMAÇÃO, INSTITUIÇÃO E PROCESSOS — SUBSTITUIR PELOS DADOS REAIS ANTES DE PUBLICAR
+export const PARTNERS: PartnerProfile[] = [
+  {
+    id: "brena-ferreguete",
+    number: "01",
+    name: "Dra. Brena Ferreguete",
+    shortName: "Dra. Brena Ferreguete",
+    role: "Sócia-fundadora · Direito Previdenciário",
+    oab: "OAB/ES 00.000",
+    uf: "ES",
+    cityLabel: "Vitória · ES",
+    graduationYear: "2016",
+    institution: "Universidade Federal do Espírito Santo (UFES)",
+    postGrad: "Pós-graduação em Direito Previdenciário e Planejamento de Aposentadorias",
+    casesCount: "+620",
+    casesLabel: "processos administrativos e judiciais",
+    bio: [
+      "Atua na condução de pedidos de aposentadoria urbana e híbrida, revisões de benefício e recursos contra indeferimentos do INSS, traduzindo regras previdenciárias em decisões seguras.",
+      "À frente da unidade de Vitória (ES), acompanha pessoalmente a conferência do extrato CNIS e a organização documental de cada cliente antes de qualquer protocolo.",
+    ],
+    focusAreas: [
+      "Aposentadoria por idade e regras de transição",
+      "Revisão de cálculo e carta de concessão",
+      "Recursos administrativos e judiciais no INSS",
+    ],
+    imageSrc: "/assets/dra-brena.jpg",
+    imageAlt: "Retrato editorial de estúdio da Dra. Brena Ferreguete em blazer creme",
+  },
+  {
+    id: "eliane-gregorio",
+    number: "02",
+    name: "Dra. Eliane Gregório",
+    shortName: "Dra. Eliane Gregório",
+    role: "Sócia-fundadora · Direito Previdenciário",
+    oab: "OAB/PA 00.000",
+    uf: "PA",
+    cityLabel: "Goianésia do Pará · PA",
+    graduationYear: "2015",
+    institution: "Universidade Federal do Pará (UFPA)",
+    postGrad: "Especialização em Direito Previdenciário Rural, BPC/LOAS e Benefícios por Incapacidade",
+    casesCount: "+580",
+    casesLabel: "processos administrativos e judiciais",
+    bio: [
+      "Dedica-se à proteção previdenciária de trabalhadores rurais, segurados especiais, idosos e pessoas com deficiência, com olhar cuidadoso para a comprovação de tempo de trabalho no campo.",
+      "À frente da unidade de Goianésia do Pará (PA), conduz o atendimento próximo a famílias de toda a região, unindo rigor técnico e linguagem acessível em cada etapa.",
+    ],
+    focusAreas: [
+      "Aposentadoria rural e híbrida (campo + cidade)",
+      "BPC/LOAS para idosos e pessoas com deficiência",
+      "Auxílios por incapacidade e benefícios negados",
+    ],
+    imageSrc: "/assets/dra-eliane.jpg",
+    imageAlt: "Retrato editorial de estúdio da Dra. Eliane Gregório em blazer bordô",
+  },
+];
 
 export const FAQ_ITEMS: FaqItem[] = [
   {

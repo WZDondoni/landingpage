@@ -1,129 +1,228 @@
+import { EditorialWhatsAppTrigger } from "@/components/EditorialActionLink";
 import { FaqSection } from "@/components/FaqSection";
 import { Hero } from "@/components/Hero";
+import { PartnersSection } from "@/components/PartnersSection";
+import { Reveal } from "@/components/Reveal";
 import { RightsSimulator } from "@/components/RightsSimulator";
-import { WhatsAppButton } from "@/components/WhatsAppContext";
-import { HOW_IT_WORKS, PROOF_FACTS, SERVICES } from "@/data/site";
+import { HOW_IT_WORKS, SERVICES, SITE } from "@/data/site";
 
 export default function HomePage() {
   return (
     <>
-      {/* 1. Hero editorial curto */}
+      {/* 1. Hero de estúdio + Abertura editorial centralizada + Credenciais */}
       <Hero />
 
-      {/* 2. Simulador de Direitos em destaque logo após o Hero (mesmo documento HTML) */}
+      {/* 2. Simulador de Direitos em destaque logo na sequência (mesmo documento HTML) */}
       <RightsSimulator />
 
-      {/* 3. Como funciona em 3 passos numerados grandes */}
-      <section
-        className="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-20"
-        id="como-funciona"
-      >
-        <div className="max-w-2xl mb-12 space-y-2">
-          <p className="text-[16px] font-semibold text-gold">
-            Passo a passo simples
-          </p>
-          <h2 className="font-serif text-[32px] sm:text-[40px] font-semibold text-bordo leading-[1.15]">
-            Como funciona o atendimento
-          </h2>
-          <p className="text-[18px] sm:text-[19px] text-ink-muted">
-            Sem burocracia e sem termos difíceis: você entende cada etapa antes
-            de tomar qualquer decisão.
-          </p>
-        </div>
+      {/* 3. Seção escura SOBRE AS SÓCIAS — apresentação individual com transição fluida */}
+      <PartnersSection />
 
-        <ol className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 border-t border-rule pt-10">
-          {HOW_IT_WORKS.map((item, idx) => (
-            <li
-              className={`space-y-3 ${
-                idx > 0 ? "border-t border-rule pt-8 md:border-t-0 md:pt-0" : ""
-              }`}
-              key={item.number}
-            >
-              <span className="font-serif text-[48px] font-semibold text-gold leading-none block">
-                {item.number}
+      {/* 4. Faixa clara de frase editorial (ref. vídeo 00:06 — posicionamento institucional OAB) */}
+      <section className="w-full bg-canvas py-20 md:py-28 border-b border-rule/80">
+        <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center">
+          <Reveal>
+            <blockquote className="font-serif text-[26px] sm:text-[34px] md:text-[38px] font-normal text-bordo leading-[1.34] tracking-[-0.01em] max-w-[30ch] mx-auto">
+              <span
+                aria-hidden="true"
+                className="text-gold/85 text-[1.2em] leading-none align-[-0.08em] mr-1 select-none"
+              >
+                &ldquo;
               </span>
-              <h3 className="font-serif text-[24px] font-semibold text-bordo">
-                {item.title}
-              </h3>
-              <p className="text-[18px] text-ink-muted">{item.description}</p>
-            </li>
-          ))}
-        </ol>
-
-        <div className="mt-12">
-          <WhatsAppButton label="Falar no WhatsApp" size="large" />
+              Entender o seu direito no INSS não precisa ser difícil. Cada
+              história de trabalho merece análise técnica, calma e orientação
+              transparente.
+              <span
+                aria-hidden="true"
+                className="text-gold/85 text-[1.2em] leading-none align-[-0.08em] ml-1 select-none"
+              >
+                &rdquo;
+              </span>
+            </blockquote>
+            <div className="mt-8 flex items-center justify-center gap-4">
+              <span aria-hidden="true" className="w-10 h-px bg-gold/60" />
+              <p className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.26em] text-ink-muted">
+                {SITE.brandName} · Desde {SITE.foundedYear}
+              </p>
+              <span aria-hidden="true" className="w-10 h-px bg-gold/60" />
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* 4. Serviços em seções curtas — lista editorial assimétrica sem cards de IA */}
+      {/* 5. Bloco escuro ÁREAS DE ATUAÇÃO com numeração serifada grande (ref. vídeo 00:07) */}
       <section
-        className="w-full border-t border-rule py-16 md:py-20 bg-paper"
+        className="w-full bg-bordo-dark text-paper py-20 md:py-28 border-b border-gold-imperial/25"
         id="servicos"
       >
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-3">
-            <p className="text-[16px] font-semibold text-gold">
-              Áreas previdenciárias
-            </p>
-            <h2 className="font-serif text-[32px] sm:text-[38px] font-semibold text-bordo leading-[1.15]">
-              Em que podemos orientar você
-            </h2>
-            <p className="text-[18px] text-ink-muted">
-              Atendimento focado em benefícios do INSS para trabalhadores
-              urbanos e rurais.
-            </p>
-          </div>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <Reveal>
+            <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16 space-y-3">
+              <p className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.28em] text-gold-champagne/90">
+                Direito Previdenciário
+              </p>
+              <h2 className="font-monogram font-medium uppercase tracking-[0.05em] leading-[1.12] text-[32px] sm:text-[44px] text-white">
+                Áreas{" "}
+                <span className="font-serif italic lowercase font-normal tracking-normal text-gold-champagne">
+                  de
+                </span>{" "}
+                Atuação
+              </h2>
+              <p className="text-[18px] text-white/85 max-w-[48ch] mx-auto">
+                Orientação previdenciária individualizada para benefícios do
+                INSS, no campo e na cidade.
+              </p>
+            </div>
+          </Reveal>
 
-          <div className="lg:col-span-8 divide-y divide-rule border-t border-b border-rule">
-            {SERVICES.map((service) => (
-              <article
-                className="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline"
-                key={service.number}
-              >
-                <span className="sm:col-span-2 font-serif text-[22px] font-semibold text-gold">
-                  {service.number}
-                </span>
-                <div className="sm:col-span-10 space-y-2">
-                  <h3 className="font-serif text-[25px] font-semibold text-bordo">
-                    {service.title}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+            {SERVICES.map((service, idx) => (
+              <Reveal delayMs={idx * 70} key={service.number}>
+                <article className="group h-full flex flex-col justify-between bg-bordo-velvet/90 border border-gold-imperial/25 hover:border-gold-imperial/60 p-7 sm:p-8 transition-all duration-300 hover:-translate-y-1">
+                  <div>
+                    <div className="flex items-end justify-between border-b border-gold-imperial/20 pb-5 mb-6">
+                      <span
+                        aria-hidden="true"
+                        className="font-serif text-[56px] sm:text-[64px] leading-[0.8] font-normal text-gold-champagne/25 group-hover:text-gold-champagne/45 transition-colors duration-300 select-none"
+                      >
+                        {service.number}
+                      </span>
+                      <span className="text-[12px] font-semibold uppercase tracking-[0.22em] text-gold-champagne/80">
+                        INSS
+                      </span>
+                    </div>
+
+                    <h3 className="font-monogram text-[21px] sm:text-[23px] font-medium uppercase tracking-[0.04em] text-white leading-snug">
+                      {service.title}
+                    </h3>
+                    <p className="mt-3.5 text-[17px] text-white/85 leading-relaxed">
+                      {service.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-7 pt-5 border-t border-gold-imperial/15">
+                    <EditorialWhatsAppTrigger
+                      label="Solicitar orientação"
+                      variant="dark-link"
+                    />
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+
+            {/* 6º cartão equilibrando o grid 3x2 com convite direto ao Simulador */}
+            <Reveal delayMs={SERVICES.length * 70}>
+              <div className="h-full flex flex-col justify-between bg-bordo border border-gold-imperial/40 p-7 sm:p-8">
+                <div>
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.26em] text-gold-champagne">
+                    Não sabe por onde começar?
+                  </p>
+                  <h3 className="mt-4 font-serif text-[28px] sm:text-[30px] font-normal text-white leading-snug">
+                    Organize sua situação em menos de 1 minuto
                   </h3>
-                  <p className="text-[18px] text-ink-muted max-w-[58ch]">
-                    {service.description}
+                  <p className="mt-3.5 text-[17px] text-white/85 leading-relaxed">
+                    Use o Simulador de Direitos acima ou chame diretamente a
+                    equipe do seu estado pelo WhatsApp.
                   </p>
                 </div>
-              </article>
-            ))}
+
+                <div className="mt-7 pt-5 border-t border-gold-imperial/25 flex flex-col gap-3">
+                  <a
+                    className="group inline-flex items-center gap-2.5 text-[13px] font-semibold uppercase tracking-[0.2em] text-gold-champagne hover:text-white transition-colors duration-200"
+                    href="#simulador"
+                  >
+                    <span>Ir para o Simulador</span>
+                    <span
+                      aria-hidden="true"
+                      className="text-gold-imperial transition-transform duration-300 group-hover:translate-x-1.5"
+                    >
+                      →
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* 5. Faixa discreta de provas (contida, 100% factual, bordô oficial + dourado) */}
+      {/* 6. Seção clara COMO FUNCIONA em 3 colunas editoriais com título misto (ref. vídeo 00:08–00:09) */}
       <section
-        aria-label="Informações institucionais do escritório"
-        className="w-full bg-bordo text-paper py-12 md:py-14 border-y border-gold-imperial/40"
+        className="w-full bg-canvas py-20 md:py-28 border-b border-rule/80"
+        id="como-funciona"
       >
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 divide-y md:divide-y-0 md:divide-x divide-gold-imperial/35">
-          {PROOF_FACTS.map((fact, idx) => (
-            <div
-              className={`space-y-1.5 ${
-                idx === 0
-                  ? "pt-0 md:pr-8"
-                  : idx === 1
-                  ? "pt-6 md:pt-0 md:px-8"
-                  : "pt-6 md:pt-0 md:pl-8"
-              }`}
-              key={fact.label}
-            >
-              <p className="font-serif text-[32px] font-semibold text-gold-champagne leading-tight">
-                {fact.label}
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <Reveal>
+            <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16 space-y-3">
+              <p className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.28em] text-gold">
+                Passo a passo simples
               </p>
-              <p className="text-[18px] text-white/95">{fact.detail}</p>
+              <h2 className="font-monogram font-medium uppercase tracking-[0.04em] leading-[1.14] text-[30px] sm:text-[42px] text-bordo">
+                Como{" "}
+                <span className="font-serif italic lowercase font-normal tracking-normal text-gold">
+                  funciona
+                </span>{" "}
+                o atendimento
+              </h2>
+              <p className="text-[18px] sm:text-[19px] text-ink-muted max-w-[50ch] mx-auto">
+                Sem burocracia e sem termos difíceis: você entende cada etapa
+                antes de tomar qualquer decisão.
+              </p>
             </div>
-          ))}
+          </Reveal>
+
+          <ol className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
+            {HOW_IT_WORKS.map((item, idx) => (
+              <li key={item.number}>
+                <Reveal
+                  className="h-full border-t border-gold/55 pt-7 space-y-3.5"
+                  delayMs={idx * 90}
+                >
+                  <span className="font-serif text-[48px] sm:text-[54px] font-normal text-gold/85 leading-none block">
+                    {item.number}
+                  </span>
+                  <h3 className="font-serif text-[25px] font-semibold text-bordo leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-[18px] text-ink-muted leading-relaxed">
+                    {item.description}
+                  </p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* 6. FAQ curto expansível */}
+      {/* 7. Faixa fotográfica editorial com véu bordô (ref. vídeo 00:10 — declaração institucional OAB, sem depoimentos) */}
+      <section
+        aria-label="Presença no Espírito Santo e no Pará"
+        className="relative w-full overflow-hidden border-y border-gold-imperial/30 bg-bordo-dark"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-[center_26%] opacity-25 scale-105"
+          style={{ backgroundImage: "url('/assets/advogadas.jpg')" }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#2c0b13]/85 via-[#380f19]/75 to-[#2c0b13]/90"
+        />
+
+        <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 py-20 sm:py-24 text-center">
+          <Reveal>
+            <p className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.28em] text-gold-champagne">
+              Espírito Santo &amp; Pará
+            </p>
+            <p className="mt-5 font-serif text-[26px] sm:text-[34px] md:text-[38px] font-normal text-white leading-[1.32] max-w-[30ch] mx-auto">
+              Atendimento próximo em Vitória e Goianésia do Pará — e também pelo
+              WhatsApp para quem mora em outras cidades ou na zona rural.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 8. FAQ curto expansível com transição suave */}
       <FaqSection />
     </>
   );

@@ -82,6 +82,14 @@ export function InstagramIcon({ className = "w-4 h-4" }: { className?: string })
   );
 }
 
+export function FacebookIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" className={`${className} fill-current shrink-0`} viewBox="0 0 24 24">
+      <path d="M13.5 22v-8.25h2.77l.42-3.22H13.5V8.48c0-.93.26-1.57 1.6-1.57h1.71V4.03A22.7 22.7 0 0014.32 3.9c-2.46 0-4.15 1.5-4.15 4.26v2.37H7.38v3.22h2.79V22h3.33z" />
+    </svg>
+  );
+}
+
 export function FlagES({ className = "w-8 h-6" }: { className?: string }) {
   return (
     <svg
@@ -93,6 +101,33 @@ export function FlagES({ className = "w-8 h-6" }: { className?: string }) {
       <rect fill="#FFFFFF" height="13.3" width="60" y="13.3" />
       <rect fill="#F47BA1" height="13.4" width="60" y="26.6" />
       <rect fill="#009EDA" height="3" opacity="0.65" rx="1" width="12" x="24" y="18" />
+    </svg>
+  );
+}
+
+export function CircularSeal({ className = "w-28 h-28" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={`${className} spin-slow select-none`}
+      viewBox="0 0 140 140"
+    >
+      <defs>
+        <path
+          d="M 70,70 m -52,0 a 52,52 0 1,1 104,0 a 52,52 0 1,1 -104,0"
+          id="fgSealCircle"
+        />
+      </defs>
+      <text
+        fill="currentColor"
+        fontSize="9.2"
+        fontWeight="600"
+        letterSpacing="2.35"
+      >
+        <textPath href="#fgSealCircle" startOffset="2%">
+          FERREGUETE &amp; GREGÓRIO • DESDE 2018 •
+        </textPath>
+      </text>
     </svg>
   );
 }

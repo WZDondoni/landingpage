@@ -2,15 +2,16 @@
 
 @theme inline {
   /* Paleta oficial Ferreguete & Gregório (Bordô/Vinho-Violeta + Dourado Imperial sobre superfícies claras quentes) */
-  --color-canvas: #f5efe8;
-  --color-canvas-deep: #ece4db;
-  --color-blush: #faf4f5;
+  --color-canvas: #faf8f4;
+  --color-canvas-deep: #f2ece4;
+  --color-blush: #f7f1f2;
   --color-paper: #ffffff;
   --color-studio: #f5efe8;
   --color-studio-card: #ebe2d8;
 
   --color-bordo: #4a1521;
-  --color-bordo-dark: #340c15;
+  --color-bordo-dark: #2c0b13;
+  --color-bordo-velvet: #380f19;
   --color-bordo-marsala: #673336;
   --color-bordo-hover: #692030;
 
@@ -67,7 +68,51 @@ body {
 }
 
 .step-enter {
-  animation: stepEnter 0.22s ease-out both;
+  animation: stepEnter 0.24s ease-out both;
+}
+
+@keyframes partnerEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.partner-enter {
+  animation: partnerEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Selo circular giratório contínuo (ref. vídeo Sophie 00:04–00:05) */
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: slowSpin 24s linear infinite;
+}
+
+/* Reveal sereno ao rolar a página */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-base.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Foco visível imediato e de alto contraste para teclado e 53+ */
@@ -100,7 +145,14 @@ summary:focus-visible {
   html {
     scroll-behavior: auto;
   }
-  .step-enter {
+  .step-enter,
+  .partner-enter,
+  .spin-slow {
     animation: none;
+  }
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

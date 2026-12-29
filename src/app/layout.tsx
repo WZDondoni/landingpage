@@ -41,7 +41,7 @@ const jsonLd = {
     "Advocacia previdenciária com atuação no Espírito Santo (Vitória) e no Pará (Goianésia do Pará).",
   areaServed: ["Espírito Santo", "Pará"],
   telephone: [UNITS.ES.phoneDisplay, UNITS.PA.phoneDisplay],
-  sameAs: [SITE.instagramUrl],
+  sameAs: [SITE.instagramUrl, SITE.facebookUrl],
 };
 
 const gtagInitSnippet = `

@@ -10,6 +10,7 @@ import {
 } from "@/data/site";
 import { triggerWhatsAppConversion } from "@/lib/tracking";
 import { FlagES, FlagPA, WhatsAppIcon } from "./Icons";
+import { Reveal } from "./Reveal";
 
 export function RightsSimulator() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -58,24 +59,31 @@ export function RightsSimulator() {
 
   return (
     <section
-      className="w-full bg-blush border-b border-rule py-14 md:py-20"
+      className="w-full bg-canvas-deep border-b border-rule/80 py-16 md:py-24"
       id="simulador"
     >
       <div className="max-w-4xl mx-auto px-5 sm:px-8">
-        <div className="max-w-2xl mb-8 space-y-2">
-          <p className="text-[16px] font-semibold text-gold">
-            Triagem inicial em 3 passos
-          </p>
-          <h2 className="font-serif text-[32px] sm:text-[40px] font-semibold text-bordo leading-[1.15]">
-            Simulador de Direitos
-          </h2>
-          <p className="text-[18px] sm:text-[19px] text-ink-muted">
-            Responda a poucas perguntas para organizar a sua situação antes de
-            conversar com uma advogada no WhatsApp.
-          </p>
-        </div>
+        <Reveal>
+          <div className="max-w-2xl mx-auto text-center mb-10 space-y-3">
+            <p className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.26em] text-gold">
+              Triagem inicial em 3 passos
+            </p>
+            <h2 className="font-monogram font-medium text-bordo uppercase tracking-[0.04em] leading-[1.15] text-[30px] sm:text-[40px]">
+              Simulador{" "}
+              <span className="font-serif italic lowercase font-normal tracking-normal text-gold">
+                de
+              </span>{" "}
+              Direitos
+            </h2>
+            <p className="text-[18px] sm:text-[19px] text-ink-muted max-w-[50ch] mx-auto">
+              Responda a poucas perguntas para organizar a sua situação antes de
+              conversar com uma advogada no WhatsApp.
+            </p>
+          </div>
+        </Reveal>
 
-        <div className="bg-paper rounded-2xl border border-rule shadow-sm overflow-hidden">
+        <Reveal delayMs={100}>
+        <div className="bg-paper rounded-2xl border border-rule/90 shadow-[0_20px_50px_-30px_rgba(74,21,33,0.28)] overflow-hidden">
           {/* Cabeçalho oficial bordô com barra de progresso dourada (DESIGN.md) */}
           <div className="bg-bordo text-paper px-6 sm:px-9 pt-6 pb-5 border-b-2 border-gold-imperial/80 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -386,12 +394,13 @@ export function RightsSimulator() {
             )}
           </div>
 
-          <div className="bg-canvas border-t border-rule px-6 py-3 text-center">
+          <div className="bg-canvas border-t border-rule px-6 py-3.5 text-center">
             <p className="text-[15px] text-ink-muted">
               Atendimento em conformidade com o Provimento 205/2021 da OAB.
             </p>
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );
