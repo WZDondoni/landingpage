@@ -81,10 +81,6 @@ export function Footer() {
               ))}
             </div>
 
-            <p className="text-[15px] font-medium text-gold-champagne">
-              {SITE.whatsappNotice}
-            </p>
-
             <div className="pt-1 flex flex-col items-start md:items-center gap-2.5">
               <a
                 aria-label={`Instagram ${SITE.instagramHandle}`}

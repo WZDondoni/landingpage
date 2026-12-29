@@ -226,7 +226,7 @@ export const SERVICES: ServiceItem[] = [
       "Conferência técnica da carta de concessão e de contribuições ou períodos trabalhados que possam não ter entrado no cálculo do INSS.",
     imageSrc: "/assets/area-revisao.webp",
     imageAlt:
-      "Caneta clássica sobre documentos em papel creme sobre pedra travertino simbolizando revisão técnica de cálculo",
+      "Mãos de advogada revisando planilhas de cálculo com caneta tinteiro e calculadora sobre mesa de travertino",
   },
   {
     number: "03",
@@ -244,7 +244,7 @@ export const SERVICES: ServiceItem[] = [
       "Orientação sobre os requisitos legais do benefício assistencial para idosos a partir de 65 anos ou pessoas com deficiência.",
     imageSrc: "/assets/area-bpc-loas.webp",
     imageAlt:
-      "Poltrona de couro caramelo com manta creme em ambiente sereno e iluminado simbolizando acolhimento e proteção",
+      "Mãos jovens segurando com acolhimento as mãos de uma pessoa idosa em ambiente claro e sereno simbolizando BPC/LOAS",
   },
   {
     number: "05",
@@ -253,7 +253,7 @@ export const SERVICES: ServiceItem[] = [
       "Esclarecimentos sobre pedidos, prorrogações ou cessação de auxílio por incapacidade temporária e demais benefícios previdenciários.",
     imageSrc: "/assets/area-auxilios.webp",
     imageAlt:
-      "Pasta de documentos em linho sobre mesa de pedra travertino com luminária dourada suave",
+      "Estetoscópio discreto ao lado de pastas de exames médicos, óculos e chá quente sobre mesa clara simbolizando auxílios do INSS",
   },
 ];
 
