@@ -84,8 +84,19 @@ export function InstagramIcon({ className = "w-4 h-4" }: { className?: string })
 
 export function FacebookIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
-    <svg aria-hidden="true" className={`${className} fill-current shrink-0`} viewBox="0 0 24 24">
-      <path d="M13.5 22v-8.25h2.77l.42-3.22H13.5V8.48c0-.93.26-1.57 1.6-1.57h1.71V4.03A22.7 22.7 0 0014.32 3.9c-2.46 0-4.15 1.5-4.15 4.26v2.37H7.38v3.22h2.79V22h3.33z" />
+    <svg
+      aria-hidden="true"
+      className={`${className} shrink-0`}
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+      viewBox="0 0 24 24"
+    >
+      <circle cx="12" cy="12" r="9.25" />
+      <path d="M15 8.5h-1.25a2 2 0 0 0-2 2v10.5" />
+      <path d="M9.5 14h5" />
     </svg>
   );
 }
