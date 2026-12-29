@@ -1,4 +1,4 @@
-import { SITE, UNITS } from "@/data/site";
+import { PARTNERS, SITE, UNITS } from "@/data/site";
 import { FacebookIcon, InstagramIcon } from "./Icons";
 
 const FOOTER_LINKS = [
@@ -62,14 +62,26 @@ export function Footer() {
               </div>
             </div>
 
-            <p className="text-[16px] text-white/80 leading-relaxed max-w-[36ch] md:mx-auto">
-              {SITE.lawyers}
-              <span className="block text-[15px] text-white/70 mt-0.5">
-                {SITE.oabLabel}
-              </span>
-            </p>
+            <div className="space-y-2.5 text-[15px] text-white/85 leading-relaxed">
+              {PARTNERS.map((partner) => (
+                <div key={partner.id}>
+                  <p className="font-medium text-white">
+                    {partner.name}{" "}
+                    <span className="text-gold-champagne/90 font-normal">
+                      · {partner.oab}
+                    </span>
+                  </p>
+                  <a
+                    className="text-[14px] text-white/70 hover:text-gold-champagne transition-colors"
+                    href={`mailto:${partner.email}`}
+                  >
+                    {partner.email}
+                  </a>
+                </div>
+              ))}
+            </div>
 
-            <p className="text-[16px] font-medium text-gold-champagne">
+            <p className="text-[15px] font-medium text-gold-champagne">
               {SITE.whatsappNotice}
             </p>
 
@@ -131,7 +143,9 @@ export function Footer() {
 
         {/* Rodapé inferior de conformidade OAB */}
         <div className="pt-7 border-t border-gold-imperial/20 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-[14px] sm:text-[15px] text-white/75">
-          <p>© 2026 {SITE.fullName}</p>
+          <p>
+            © 2026 {SITE.fullName} · CNPJ {SITE.cnpj}
+          </p>
           <p>{SITE.oabNotice}</p>
         </div>
       </div>

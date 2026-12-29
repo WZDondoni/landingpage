@@ -43,6 +43,7 @@ export interface PartnerProfile {
   shortName: string;
   role: string;
   oab: string;
+  email: string;
   uf: StateCode;
   cityLabel: string;
   graduationYear: string;
@@ -55,22 +56,75 @@ export interface PartnerProfile {
   imageAlt: string;
 }
 
+// CADASTRO CENTRALIZADO DAS SÓCIAS (altere aqui para refletir em todo o site e no SEO)
+// Nota: graduationYear, institution, postGrad e casesCount ainda são fictícios — substituir pelos dados reais antes de publicar.
+export const PARTNERS: PartnerProfile[] = [
+  {
+    id: "brena-ferreguete",
+    number: "01",
+    name: "Dra. Brena Ferreguete",
+    shortName: "Dra. Brena Ferreguete",
+    role: "Sócia-fundadora · Direito Previdenciário",
+    oab: "OAB/ES 44313 · OAB/PA 19874-B",
+    // Pode ser substituído futuramente por e-mail de domínio próprio
+    email: "bfmagalhaes.adv@gmail.com",
+    uf: "ES",
+    cityLabel: "Vitória · ES",
+    graduationYear: "2016",
+    institution: "Universidade Federal do Espírito Santo (UFES)",
+    postGrad: "Pós-graduação em Direito Previdenciário e Planejamento de Aposentadorias",
+    casesCount: "+620",
+    casesLabel: "processos administrativos e judiciais",
+    bio: [
+      "Atua na condução de pedidos de aposentadoria urbana e híbrida, revisões de benefício e recursos contra indeferimentos do INSS, traduzindo regras previdenciárias em decisões seguras.",
+      "À frente da unidade de Vitória (ES), acompanha pessoalmente a conferência do extrato CNIS e a organização documental de cada cliente antes de qualquer protocolo.",
+    ],
+    imageSrc: "/assets/dra-brena.webp",
+    imageAlt: "Retrato editorial de estúdio da Dra. Brena Ferreguete em blazer creme",
+  },
+  {
+    id: "eliane-gregorio",
+    number: "02",
+    name: "Dra. Eliane Gregório",
+    shortName: "Dra. Eliane Gregório",
+    role: "Sócia-fundadora · Direito Previdenciário",
+    oab: "OAB/PA 15227",
+    // Pode ser substituído futuramente por e-mail de domínio próprio
+    email: "eagregorio.adv@gmail.com",
+    uf: "PA",
+    cityLabel: "Goianésia do Pará · PA",
+    graduationYear: "2015",
+    institution: "Universidade Federal do Pará (UFPA)",
+    postGrad: "Especialização em Direito Previdenciário Rural, BPC/LOAS e Benefícios por Incapacidade",
+    casesCount: "+580",
+    casesLabel: "processos administrativos e judiciais",
+    bio: [
+      "Dedica-se à proteção previdenciária de trabalhadores rurais, segurados especiais, idosos e pessoas com deficiência, com olhar cuidadoso para a comprovação de tempo de trabalho no campo.",
+      "À frente da unidade de Goianésia do Pará (PA), conduz o atendimento próximo a famílias de toda a região, unindo rigor técnico e linguagem acessível em cada etapa.",
+    ],
+    imageSrc: "/assets/dra-eliane.webp",
+    imageAlt: "Retrato editorial de estúdio da Dra. Eliane Gregório em blazer bordô",
+  },
+];
+
+// CADASTRO CENTRALIZADO DA EMPRESA (Fonte única de verdade para todo o site)
 export const SITE = {
   url: "https://www.ferreguetegregorio.adv.br",
   brandName: "Ferreguete & Gregório",
   fullName: "Ferreguete & Gregório Advocacia",
   tagline: "Advocacia Previdenciária",
-  // PLACEHOLDER FICTÍCIO — SUBSTITUIR PELOS NÚMEROS REAIS DA OAB ANTES DE PUBLICAR
-  oabLabel: "OAB/ES 00.000 · OAB/PA 00.000",
-  lawyers: "Dra. Brena Ferreguete & Dra. Eliane Gregório",
+  cnpj: "61.188.465/0001-02",
+  cnpjDigits: "61188465000102",
+  oabLabel: PARTNERS.map((p) => p.oab).join(" · "),
+  lawyers: PARTNERS.map((p) => p.name).join(" & "),
   foundedYear: "2018",
   instagramHandle: "@ferreguetegregorio",
   instagramUrl: "https://www.instagram.com/ferreguetegregorio/",
   facebookHandle: "/ferreguetegregorio",
   facebookUrl: "https://www.facebook.com/ferreguetegregorio",
   oabNotice:
-    "Conteúdo meramente informativo, em conformidade com o Provimento 205/2021 da OAB.",
-  whatsappNotice: "O atendimento é realizado por WhatsApp.",
+    "Conteúdo em conformidade com o Provimento 205/2021 da OAB.",
+  //whatsappNotice: "O atendimento é realizado pessoalmente, vídeo conferência ou por WhatsApp.",
 } as const;
 
 export const UNITS: Record<StateCode, OfficeUnit> = {
@@ -200,52 +254,6 @@ export const SERVICES: ServiceItem[] = [
     imageSrc: "/assets/area-auxilios.webp",
     imageAlt:
       "Pasta de documentos em linho sobre mesa de pedra travertino com luminária dourada suave",
-  },
-];
-
-// DADOS FICTÍCIOS DE FORMAÇÃO, INSTITUIÇÃO E PROCESSOS — SUBSTITUIR PELOS DADOS REAIS ANTES DE PUBLICAR
-export const PARTNERS: PartnerProfile[] = [
-  {
-    id: "brena-ferreguete",
-    number: "01",
-    name: "Dra. Brena Ferreguete",
-    shortName: "Dra. Brena Ferreguete",
-    role: "Sócia-fundadora · Direito Previdenciário",
-    oab: "OAB/ES 00.000",
-    uf: "ES",
-    cityLabel: "Vitória · ES",
-    graduationYear: "2016",
-    institution: "Universidade Federal do Espírito Santo (UFES)",
-    postGrad: "Pós-graduação em Direito Previdenciário e Planejamento de Aposentadorias",
-    casesCount: "+620",
-    casesLabel: "processos administrativos e judiciais",
-    bio: [
-      "Atua na condução de pedidos de aposentadoria urbana e híbrida, revisões de benefício e recursos contra indeferimentos do INSS, traduzindo regras previdenciárias em decisões seguras.",
-      "À frente da unidade de Vitória (ES), acompanha pessoalmente a conferência do extrato CNIS e a organização documental de cada cliente antes de qualquer protocolo.",
-    ],
-    imageSrc: "/assets/dra-brena.webp",
-    imageAlt: "Retrato editorial de estúdio da Dra. Brena Ferreguete em blazer creme",
-  },
-  {
-    id: "eliane-gregorio",
-    number: "02",
-    name: "Dra. Eliane Gregório",
-    shortName: "Dra. Eliane Gregório",
-    role: "Sócia-fundadora · Direito Previdenciário",
-    oab: "OAB/PA 00.000",
-    uf: "PA",
-    cityLabel: "Goianésia do Pará · PA",
-    graduationYear: "2015",
-    institution: "Universidade Federal do Pará (UFPA)",
-    postGrad: "Especialização em Direito Previdenciário Rural, BPC/LOAS e Benefícios por Incapacidade",
-    casesCount: "+580",
-    casesLabel: "processos administrativos e judiciais",
-    bio: [
-      "Dedica-se à proteção previdenciária de trabalhadores rurais, segurados especiais, idosos e pessoas com deficiência, com olhar cuidadoso para a comprovação de tempo de trabalho no campo.",
-      "À frente da unidade de Goianésia do Pará (PA), conduz o atendimento próximo a famílias de toda a região, unindo rigor técnico e linguagem acessível em cada etapa.",
-    ],
-    imageSrc: "/assets/dra-eliane.webp",
-    imageAlt: "Retrato editorial de estúdio da Dra. Eliane Gregório em blazer bordô",
   },
 ];
 

@@ -18,7 +18,7 @@ export function Header() {
   useEffect(() => {
     const onScroll = () => {
       const threshold =
-        window.innerWidth >= 1024 ? Math.round(window.innerHeight * 0.72) : 40;
+        window.innerWidth >= 1024 ? Math.round(window.innerHeight * 1.82) : 40;
       setScrolled(window.scrollY > threshold);
     };
     onScroll();

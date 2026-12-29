@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { WhatsAppProvider } from "@/components/WhatsAppContext";
-import { SITE, UNITS } from "@/data/site";
+import { PARTNERS, SITE, UNITS } from "@/data/site";
 import { GA4_ID, GOOGLE_ADS_ID } from "@/lib/tracking";
 import { monogram, sans, serif } from "./fonts";
 import "./globals.css";
@@ -37,11 +37,20 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LegalService",
   name: SITE.fullName,
+  taxID: SITE.cnpj,
   url: SITE.url,
   description:
     "Advocacia previdenciária com atuação no Espírito Santo (Vitória) e no Pará (Goianésia do Pará).",
   areaServed: ["Espírito Santo", "Pará"],
   telephone: [UNITS.ES.phoneDisplay, UNITS.PA.phoneDisplay],
+  email: PARTNERS.map((p) => p.email),
+  founder: PARTNERS.map((p) => ({
+    "@type": "Person",
+    name: p.name,
+    jobTitle: p.role,
+    email: p.email,
+    identifier: p.oab,
+  })),
   sameAs: [SITE.instagramUrl, SITE.facebookUrl],
 };
 

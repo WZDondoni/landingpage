@@ -124,7 +124,7 @@ export function PartnersSection() {
                     <p className="font-monogram text-[18px] text-white tracking-[0.03em] leading-tight">
                       {partner.name}
                     </p>
-                    <p className="mt-1 text-[12px] font-semibold uppercase tracking-[0.18em] text-gold-champagne whitespace-nowrap">
+                    <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-gold-champagne leading-snug">
                       {partner.oab}
                     </p>
                     <p className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.16em] text-white/75">
@@ -224,6 +224,17 @@ export function PartnersSection() {
                         <p key={paragraph}>{paragraph}</p>
                       ))}
                     </div>
+
+                    <p className="text-[14px] text-white/75">
+                      E-mail:{" "}
+                      <a
+                        className="text-gold-champagne hover:text-white underline decoration-gold-imperial/40 underline-offset-4 transition-colors"
+                        href={`mailto:${item.email}`}
+                        tabIndex={isActive ? 0 : -1}
+                      >
+                        {item.email}
+                      </a>
+                    </p>
 
                     {/* Atalho exclusivo do mobile para alternar no final da leitura (no tablet/PC usam as setas) */}
                     <div className="pt-1 flex md:hidden items-center justify-between gap-4">

@@ -5,6 +5,32 @@ import { SITE } from "@/data/site";
 import { FgMonogram } from "./Icons";
 import { Reveal } from "./Reveal";
 
+const FRAME_COUNT = 96;
+
+function getFrameSrc(idx: number) {
+  return `/assets/hero-frames/frame-${String(idx).padStart(2, "0")}.webp?v=2`;
+}
+
+function buildPriorityOrder(count: number): number[] {
+  const seen = new Set<number>();
+  const order: number[] = [];
+  const push = (i: number) => {
+    if (i >= 0 && i < count && !seen.has(i)) {
+      seen.add(i);
+      order.push(i);
+    }
+  };
+  // Quadros-chave primeiro para resposta imediata mesmo se o usuário rolar antes de terminar o pré-carregamento
+  push(0);
+  push(count - 1);
+  for (const step of [16, 8, 4, 2, 1]) {
+    for (let i = 0; i < count; i += step) {
+      push(i);
+    }
+  }
+  return order;
+}
+
 function smoothstep(edge0: number, edge1: number, x: number) {
   const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
   return t * t * (3 - 2 * t);
@@ -12,10 +38,10 @@ function smoothstep(edge0: number, edge1: number, x: number) {
 
 export function Hero() {
   const [photoMissing, setPhotoMissing] = useState(false);
+  const [canvasReady, setCanvasReady] = useState(false);
 
   const runwayRef = useRef<HTMLDivElement | null>(null);
-  const desktopSeatedRef = useRef<HTMLImageElement | null>(null);
-  const desktopStandingRef = useRef<HTMLImageElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const mobileSeatedRef = useRef<HTMLImageElement | null>(null);
   const mobileStandingRef = useRef<HTMLImageElement | null>(null);
 
@@ -26,36 +52,86 @@ export function Hero() {
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    let cancelled = false;
     let rafId = 0;
+    let lastTime = 0;
+    let targetProgress = 0;
+    let currentProgress = 0;
+    let lastDrawnFrame = -1;
+    let lastCanvasW = 0;
+    let lastCanvasH = 0;
 
-    const applyProgress = () => {
-      rafId = 0;
-      const runway = runwayRef.current;
-      if (!runway) return;
+    const frames: (HTMLImageElement | null)[] = new Array(FRAME_COUNT).fill(null);
 
-      const rect = runway.getBoundingClientRect();
-      const isDesktop = window.innerWidth >= 1024;
-      const maxScroll = isDesktop
-        ? Math.max(1, rect.height - window.innerHeight)
-        : 260;
-      const raw = Math.max(0, Math.min(1, -rect.top / maxScroll));
-      const t = smoothstep(0.05, 0.76, raw);
+    const findNearestLoaded = (desired: number): HTMLImageElement | null => {
+      if (frames[desired]) return frames[desired];
+      for (let offset = 1; offset < FRAME_COUNT; offset++) {
+        if (desired - offset >= 0 && frames[desired - offset]) {
+          return frames[desired - offset];
+        }
+        if (desired + offset < FRAME_COUNT && frames[desired + offset]) {
+          return frames[desired + offset];
+        }
+      }
+      return null;
+    };
 
+    const drawDesktopFrame = (progress: number, force = false) => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const pixelW = Math.round(rect.width * dpr);
+      const pixelH = Math.round(rect.height * dpr);
+
+      if (canvas.width !== pixelW || canvas.height !== pixelH) {
+        canvas.width = pixelW;
+        canvas.height = pixelH;
+        lastCanvasW = pixelW;
+        lastCanvasH = pixelH;
+        force = true;
+      }
+
+      const frameIdx = Math.max(
+        0,
+        Math.min(FRAME_COUNT - 1, Math.round(progress * (FRAME_COUNT - 1)))
+      );
+
+      if (!force && frameIdx === lastDrawnFrame && lastCanvasW === pixelW && lastCanvasH === pixelH) {
+        return;
+      }
+
+      const img = findNearestLoaded(frameIdx);
+      if (!img || !img.naturalWidth) return;
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const coverScale = Math.max(
+        pixelW / img.naturalWidth,
+        pixelH / img.naturalHeight
+      );
+      const drawW = img.naturalWidth * coverScale;
+      const drawH = img.naturalHeight * coverScale;
+
+      // Ancorado no topo (posY = 0) abaixo da barra do menu para preservar respiro acima das cabeças
+      const posX = 0.84;
+      const posY = 0;
+      const offsetX = (pixelW - drawW) * posX;
+      const offsetY = (pixelH - drawH) * posY;
+
+      ctx.clearRect(0, 0, pixelW, pixelH);
+      ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+      lastDrawnFrame = frameIdx;
+    };
+
+    const applyMobileProgress = (progress: number) => {
+      const t = smoothstep(0.05, 0.76, progress);
       const seatedOpacity = String(1 - t);
       const standingOpacity = String(t);
-
-      const seatedTransform = prefersReduced
-        ? "none"
-        : `translate3d(0, ${(-22 * t).toFixed(2)}px, 0) scale(${(
-            1 +
-            0.035 * t
-          ).toFixed(4)})`;
-      const standingTransform = prefersReduced
-        ? "none"
-        : `translate3d(0, ${(42 * (1 - t)).toFixed(2)}px, 0) scale(${(
-            0.965 +
-            0.035 * t
-          ).toFixed(4)})`;
 
       const isMobile = window.innerWidth < 768;
       const mobileSeatedBase = isMobile ? 1.06 : 1.02;
@@ -74,14 +150,6 @@ export function Hero() {
             0.03 * (1 - t)
           ).toFixed(4)})`;
 
-      if (desktopSeatedRef.current) {
-        desktopSeatedRef.current.style.opacity = seatedOpacity;
-        desktopSeatedRef.current.style.transform = seatedTransform;
-      }
-      if (desktopStandingRef.current) {
-        desktopStandingRef.current.style.opacity = standingOpacity;
-        desktopStandingRef.current.style.transform = standingTransform;
-      }
       if (mobileSeatedRef.current) {
         mobileSeatedRef.current.style.opacity = seatedOpacity;
         mobileSeatedRef.current.style.transform = mobileSeatedTransform;
@@ -92,55 +160,177 @@ export function Hero() {
       }
     };
 
-    const onScroll = () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(applyProgress);
+    const readScrollTarget = () => {
+      const runway = runwayRef.current;
+      if (!runway) return 0;
+
+      const rect = runway.getBoundingClientRect();
+      const isDesktop = window.innerWidth >= 1024;
+      const maxScroll = isDesktop
+        ? Math.max(1, rect.height - window.innerHeight)
+        : 260;
+      const raw = Math.max(0, Math.min(1, -rect.top / maxScroll));
+
+      if (!isDesktop) return raw;
+      // No desktop, conclui a subida até ~86% da pista e segura o retrato de busto estável antes de soltar o sticky
+      return Math.max(0, Math.min(1, (raw - 0.02) / 0.84));
+    };
+
+    const tick = (now: number) => {
+      rafId = 0;
+      const isDesktop = window.innerWidth >= 1024;
+
+      if (!isDesktop) {
+        currentProgress = targetProgress;
+        applyMobileProgress(currentProgress);
+        return;
+      }
+
+      if (prefersReduced) {
+        currentProgress = 0;
+        drawDesktopFrame(0, false);
+        return;
+      }
+
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 1 / 60;
+      lastTime = now;
+
+      const diff = targetProgress - currentProgress;
+      if (Math.abs(diff) < 0.0005) {
+        currentProgress = targetProgress;
+        lastTime = 0;
+        drawDesktopFrame(currentProgress, false);
+      } else {
+        // Amortecimento viscoso independente da taxa de atualização (fluido em 60Hz, 120Hz e 144Hz)
+        const alpha = 1 - Math.exp(-8.5 * dt);
+        currentProgress += diff * alpha;
+        drawDesktopFrame(currentProgress, false);
+        rafId = window.requestAnimationFrame(tick);
       }
     };
 
-    applyProgress();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    const scheduleTick = () => {
+      targetProgress = readScrollTarget();
+      if (!rafId) {
+        lastTime = performance.now();
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    // Pré-carregamento progressivo em lotes SOMENTE no desktop (mobile não baixa os 48 frames)
+    const preloadDesktopFrames = () => {
+      if (prefersReduced || window.innerWidth < 1024) return;
+
+      const queue = buildPriorityOrder(FRAME_COUNT);
+      let cursor = 0;
+      const CONCURRENCY = 6;
+
+      const loadNext = () => {
+        if (cancelled || cursor >= queue.length) return;
+        const idx = queue[cursor++];
+        const img = new Image();
+        img.decoding = "async";
+        img.onload = () => {
+          if (cancelled) return;
+          frames[idx] = img;
+          if (idx === 0) {
+            setCanvasReady(true);
+            drawDesktopFrame(currentProgress, true);
+          } else {
+            const activeIdx = Math.round(currentProgress * (FRAME_COUNT - 1));
+            if (Math.abs(activeIdx - idx) <= 3) {
+              drawDesktopFrame(currentProgress, true);
+            }
+          }
+          loadNext();
+        };
+        img.onerror = () => {
+          loadNext();
+        };
+        img.src = getFrameSrc(idx);
+      };
+
+      for (let i = 0; i < CONCURRENCY; i++) {
+        loadNext();
+      }
+    };
+
+    let desktopPreloadStarted = false;
+    const ensureDesktopPreload = () => {
+      if (!desktopPreloadStarted && window.innerWidth >= 1024) {
+        desktopPreloadStarted = true;
+        preloadDesktopFrames();
+      }
+    };
+
+    const onResize = () => {
+      ensureDesktopPreload();
+      targetProgress = readScrollTarget();
+      currentProgress = targetProgress;
+      if (window.innerWidth >= 1024) {
+        drawDesktopFrame(currentProgress, true);
+      } else {
+        applyMobileProgress(currentProgress);
+      }
+    };
+
+    ensureDesktopPreload();
+    targetProgress = readScrollTarget();
+    currentProgress = targetProgress;
+    if (window.innerWidth >= 1024) {
+      drawDesktopFrame(currentProgress, true);
+    } else {
+      applyMobileProgress(currentProgress);
+    }
+
+    window.addEventListener("scroll", scheduleTick, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
 
     return () => {
+      cancelled = true;
       if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("scroll", scheduleTick);
+      window.removeEventListener("resize", onResize);
     };
   }, [photoMissing]);
 
   return (
     <section className="relative w-full" id="inicio">
-      {/* PISTA DE ROLAGEM DO HERO: fixa no desktop para que a transição sentadas → em pé aconteça no scroll */}
-      <div className="relative w-full lg:h-[165vh]" ref={runwayRef}>
+      {/* PISTA DE ROLAGEM DO HERO: fixa no desktop para scrubbing fluido em 96 frames (24fps) no scroll */}
+      <div className="relative w-full lg:h-[280vh]" ref={runwayRef}>
         <div
-          className="relative w-full overflow-hidden lg:sticky lg:top-0 lg:h-screen lg:min-h-[660px] lg:max-h-[980px] lg:flex lg:flex-col lg:justify-center"
+          className="relative w-full overflow-hidden lg:sticky lg:top-0 lg:h-screen lg:min-h-[680px] lg:max-h-[1040px] lg:flex lg:flex-col lg:justify-center"
           style={{
             background:
               "linear-gradient(110deg, #d7cec5 0%, #e4ddd5 44%, #ede7e0 100%)",
           }}
         >
-          {/* Camada fotográfica desktop controlada continuamente pelo scroll */}
+          {/* Camada fotográfica desktop posicionada abaixo do menu (top-[68px]) para preservar respiro acima das cabeças */}
           {!photoMissing && (
-            <div className="hidden lg:block absolute inset-0 max-w-[1680px] mx-auto overflow-hidden">
-              {/* Foto 1: Advogadas sentadas nas poltronas */}
+            <div
+              className="hidden lg:block absolute top-[68px] inset-x-0 bottom-0 max-w-[1680px] mx-auto overflow-hidden"
+              style={{
+                maskImage: "linear-gradient(to bottom, transparent 0%, black 30px)",
+                WebkitMaskImage:
+                  "linear-gradient(to bottom, transparent 0%, black 30px)",
+              }}
+            >
               <img
-                alt="Dra. Brena Ferreguete e Dra. Eliane Gregório sentadas em poltronas de couro caramelo em estúdio claro"
-                className="absolute inset-0 w-full h-full object-cover object-[84%_52%] will-change-[opacity,transform]"
+                alt="Dra. Brena Ferreguete e Dra. Eliane Gregório em estúdio claro"
+                className={`absolute inset-0 w-full h-full object-cover object-[84%_0%] transition-opacity duration-200 ${
+                  canvasReady ? "opacity-0" : "opacity-100"
+                }`}
                 fetchPriority="high"
                 onError={() => setPhotoMissing(true)}
-                ref={desktopSeatedRef}
-                src="/assets/advogadas.webp"
-                style={{ opacity: 1 }}
+                src="/assets/hero-frames/frame-00.webp?v=2"
               />
-
-              {/* Foto 2: Advogadas em pé de busto — sobe suavemente conforme o visitante rola para baixo */}
-              <img
-                alt="Dra. Brena Ferreguete e Dra. Eliane Gregório em pé, em retrato editorial de busto no mesmo estúdio claro"
-                className="absolute inset-0 w-full h-full object-cover object-[84%_22%] will-change-[opacity,transform]"
-                ref={desktopStandingRef}
-                src="/assets/advogadas-busto.webp"
-                style={{ opacity: 0 }}
+              <canvas
+                aria-label="Dra. Brena Ferreguete e Dra. Eliane Gregório se levantando das poltronas conforme a rolagem da página"
+                className={`absolute inset-0 w-full h-full block transition-opacity duration-200 ${
+                  canvasReady ? "opacity-100" : "opacity-0"
+                }`}
+                ref={canvasRef}
+                role="img"
               />
 
               {/* Fusão imperceptível nas extremidades para telas ultrawide */}
@@ -217,7 +407,7 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Enquadramento mobile simétrico (margem esquerda = margem direita nas duas fotos) */}
+          {/* Enquadramento mobile simétrico ultraleve (68 KB total, sem baixar os 48 frames no 4G) */}
           {!photoMissing && (
             <div className="lg:hidden relative w-full aspect-[10/9] sm:aspect-[16/10] overflow-hidden">
               <img
