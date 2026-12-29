@@ -163,7 +163,7 @@ export function WhatsAppProvider({ children }: { children: ReactNode }) {
                     </span>
                   </span>
                 </span>
-                <span aria-hidden="true" className="text-[20px] font-bold">
+                <span aria-hidden="true" className="text-[20px] font-semibold">
                   →
                 </span>
               </button>
@@ -184,7 +184,7 @@ export function WhatsAppProvider({ children }: { children: ReactNode }) {
                     </span>
                   </span>
                 </span>
-                <span aria-hidden="true" className="text-[20px] font-bold">
+                <span aria-hidden="true" className="text-[20px] font-semibold">
                   →
                 </span>
               </button>

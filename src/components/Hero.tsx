@@ -127,9 +127,10 @@ export function Hero() {
               <img
                 alt="Dra. Brena Ferreguete e Dra. Eliane Gregório sentadas em poltronas de couro caramelo em estúdio claro"
                 className="absolute inset-0 w-full h-full object-cover object-[84%_52%] will-change-[opacity,transform]"
+                fetchPriority="high"
                 onError={() => setPhotoMissing(true)}
                 ref={desktopSeatedRef}
-                src="/assets/advogadas.jpg"
+                src="/assets/advogadas.webp"
                 style={{ opacity: 1 }}
               />
 
@@ -138,7 +139,7 @@ export function Hero() {
                 alt="Dra. Brena Ferreguete e Dra. Eliane Gregório em pé, em retrato editorial de busto no mesmo estúdio claro"
                 className="absolute inset-0 w-full h-full object-cover object-[84%_22%] will-change-[opacity,transform]"
                 ref={desktopStandingRef}
-                src="/assets/advogadas-busto.jpg"
+                src="/assets/advogadas-busto.webp"
                 style={{ opacity: 0 }}
               />
 
@@ -169,10 +170,7 @@ export function Hero() {
               aria-hidden="true"
               className="pointer-events-none select-none hidden lg:block absolute left-2 xl:left-4 top-1/2 -translate-y-1/2 text-bordo/[0.045]"
             >
-              <FgMonogram
-                className="w-[260px] h-[322px] xl:w-[290px] xl:h-[360px]"
-                variant="watermark"
-              />
+              <FgMonogram className="w-[260px] h-[322px] xl:w-[290px] xl:h-[360px]" />
             </div>
 
             <div className="relative w-full max-w-[430px] sm:max-w-[500px] lg:max-w-[495px] xl:max-w-[535px] mx-auto lg:mx-0">
@@ -225,16 +223,17 @@ export function Hero() {
               <img
                 alt="Dra. Brena Ferreguete e Dra. Eliane Gregório sentadas em poltronas de couro caramelo em estúdio claro"
                 className="absolute inset-0 w-full h-full object-cover object-[100%_55%] origin-[100%_50%] will-change-[opacity,transform]"
+                fetchPriority="high"
                 onError={() => setPhotoMissing(true)}
                 ref={mobileSeatedRef}
-                src="/assets/advogadas.jpg"
+                src="/assets/advogadas.webp"
                 style={{ opacity: 1 }}
               />
               <img
                 alt="Dra. Brena Ferreguete e Dra. Eliane Gregório em pé, em retrato editorial de busto no mesmo estúdio claro"
                 className="absolute inset-0 w-full h-full object-cover object-[100%_22%] origin-[100%_25%] will-change-[opacity,transform]"
                 ref={mobileStandingRef}
-                src="/assets/advogadas-busto.jpg"
+                src="/assets/advogadas-busto.webp"
                 style={{ opacity: 0 }}
               />
               <div

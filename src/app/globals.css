@@ -6,13 +6,10 @@
   --color-canvas-deep: #f2ece4;
   --color-blush: #f7f1f2;
   --color-paper: #ffffff;
-  --color-studio: #f5efe8;
-  --color-studio-card: #ebe2d8;
 
   --color-bordo: #4a1521;
   --color-bordo-dark: #2c0b13;
   --color-bordo-velvet: #380f19;
-  --color-bordo-marsala: #673336;
   --color-bordo-hover: #692030;
 
   --color-gold: #9b7419;
@@ -25,7 +22,6 @@
   --color-ink: #1c1719;
   --color-ink-muted: #4a3f43;
   --color-rule: #e2d4d7;
-  --color-quote: #dfd0d4;
 
   --font-serif: var(--font-serif), Georgia, serif;
   --font-monogram: var(--font-monogram), Georgia, serif;
@@ -46,15 +42,6 @@ body {
   overflow-x: clip;
 }
 
-/* Textura arquitetônica sutil inspirada nas referências de estúdio/pedra clara */
-.hero-studio-surface {
-  background-color: var(--color-studio);
-  background-image:
-    linear-gradient(108deg, rgba(74, 21, 33, 0.032) 1px, transparent 1px),
-    linear-gradient(18deg, rgba(74, 21, 33, 0.026) 1px, transparent 1px);
-  background-size: 280px 280px;
-}
-
 /* Transição calma de entrada entre passos do Simulador */
 @keyframes stepEnter {
   from {
@@ -69,35 +56,6 @@ body {
 
 .step-enter {
   animation: stepEnter 0.24s ease-out both;
-}
-
-@keyframes partnerEnter {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.partner-enter {
-  animation: partnerEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Selo circular giratório contínuo (ref. vídeo Sophie 00:04–00:05) */
-@keyframes slowSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.spin-slow {
-  animation: slowSpin 24s linear infinite;
 }
 
 /* Reveal sereno ao rolar a página */
@@ -145,9 +103,7 @@ summary:focus-visible {
   html {
     scroll-behavior: auto;
   }
-  .step-enter,
-  .partner-enter,
-  .spin-slow {
+  .step-enter {
     animation: none;
   }
   .reveal-base {

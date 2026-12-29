@@ -51,7 +51,6 @@ export interface PartnerProfile {
   casesCount: string;
   casesLabel: string;
   bio: string[];
-  focusAreas: string[];
   imageSrc: string;
   imageAlt: string;
 }
@@ -162,7 +161,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Aposentadoria por idade",
     description:
       "Verificação da idade, do tempo de contribuição urbano ou rural e das regras de transição aplicáveis ao seu histórico.",
-    imageSrc: "/assets/area-aposentadoria.jpg",
+    imageSrc: "/assets/area-aposentadoria.webp",
     imageAlt:
       "Casal idoso brasileiro sereno tomando café da manhã em terraço iluminado simbolizando tranquilidade na aposentadoria por idade",
   },
@@ -171,7 +170,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Revisão de valores",
     description:
       "Conferência técnica da carta de concessão e de contribuições ou períodos trabalhados que possam não ter entrado no cálculo do INSS.",
-    imageSrc: "/assets/area-revisao.jpg",
+    imageSrc: "/assets/area-revisao.webp",
     imageAlt:
       "Caneta clássica sobre documentos em papel creme sobre pedra travertino simbolizando revisão técnica de cálculo",
   },
@@ -180,7 +179,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Benefício negado",
     description:
       "Análise do motivo do indeferimento automático ou administrativo do INSS para orientar sobre recurso ou medida judicial cabível.",
-    imageSrc: "/assets/area-beneficio-negado.jpg",
+    imageSrc: "/assets/area-beneficio-negado.webp",
     imageAlt:
       "Balança da Justiça em latão escovado ao lado de livros jurídicos e dossiê de recurso amarrado com fita bordô",
   },
@@ -189,7 +188,7 @@ export const SERVICES: ServiceItem[] = [
     title: "BPC / LOAS",
     description:
       "Orientação sobre os requisitos legais do benefício assistencial para idosos a partir de 65 anos ou pessoas com deficiência.",
-    imageSrc: "/assets/area-bpc-loas.jpg",
+    imageSrc: "/assets/area-bpc-loas.webp",
     imageAlt:
       "Poltrona de couro caramelo com manta creme em ambiente sereno e iluminado simbolizando acolhimento e proteção",
   },
@@ -198,29 +197,11 @@ export const SERVICES: ServiceItem[] = [
     title: "Auxílios do INSS",
     description:
       "Esclarecimentos sobre pedidos, prorrogações ou cessação de auxílio por incapacidade temporária e demais benefícios previdenciários.",
-    imageSrc: "/assets/area-auxilios.jpg",
+    imageSrc: "/assets/area-auxilios.webp",
     imageAlt:
       "Pasta de documentos em linho sobre mesa de pedra travertino com luminária dourada suave",
   },
 ];
-
-export const PROOF_FACTS = [
-  {
-    label: "Desde 2018",
-    detail:
-      "Parceria da Dra. Brena Ferreguete e da Dra. Eliane Gregório em atendimento direto e próximo.",
-  },
-  {
-    label: "Vitória e Goianésia",
-    detail:
-      "Unidades no Espírito Santo e no sudeste do Pará, com atendimento também pelo WhatsApp.",
-  },
-  {
-    label: "Urbano e rural",
-    detail:
-      "Experiência com quem contribuiu na cidade e com trabalhadores rurais que precisam comprovar o tempo no campo.",
-  },
-] as const;
 
 // DADOS FICTÍCIOS DE FORMAÇÃO, INSTITUIÇÃO E PROCESSOS — SUBSTITUIR PELOS DADOS REAIS ANTES DE PUBLICAR
 export const PARTNERS: PartnerProfile[] = [
@@ -242,12 +223,7 @@ export const PARTNERS: PartnerProfile[] = [
       "Atua na condução de pedidos de aposentadoria urbana e híbrida, revisões de benefício e recursos contra indeferimentos do INSS, traduzindo regras previdenciárias em decisões seguras.",
       "À frente da unidade de Vitória (ES), acompanha pessoalmente a conferência do extrato CNIS e a organização documental de cada cliente antes de qualquer protocolo.",
     ],
-    focusAreas: [
-      "Aposentadoria por idade e regras de transição",
-      "Revisão de cálculo e carta de concessão",
-      "Recursos administrativos e judiciais no INSS",
-    ],
-    imageSrc: "/assets/dra-brena.jpg",
+    imageSrc: "/assets/dra-brena.webp",
     imageAlt: "Retrato editorial de estúdio da Dra. Brena Ferreguete em blazer creme",
   },
   {
@@ -268,12 +244,7 @@ export const PARTNERS: PartnerProfile[] = [
       "Dedica-se à proteção previdenciária de trabalhadores rurais, segurados especiais, idosos e pessoas com deficiência, com olhar cuidadoso para a comprovação de tempo de trabalho no campo.",
       "À frente da unidade de Goianésia do Pará (PA), conduz o atendimento próximo a famílias de toda a região, unindo rigor técnico e linguagem acessível em cada etapa.",
     ],
-    focusAreas: [
-      "Aposentadoria rural e híbrida (campo + cidade)",
-      "BPC/LOAS para idosos e pessoas com deficiência",
-      "Auxílios por incapacidade e benefícios negados",
-    ],
-    imageSrc: "/assets/dra-eliane.jpg",
+    imageSrc: "/assets/dra-eliane.webp",
     imageAlt: "Retrato editorial de estúdio da Dra. Eliane Gregório em blazer bordô",
   },
 ];

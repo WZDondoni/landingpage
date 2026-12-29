@@ -63,6 +63,7 @@ export function PartnersSection() {
                           : `opacity-0 ${exitTranslate} scale-[1.03] z-0 pointer-events-none`
                       }`}
                       key={item.id}
+                      loading="lazy"
                       src={item.imageSrc}
                     />
                   );

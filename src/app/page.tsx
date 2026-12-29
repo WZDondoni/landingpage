@@ -109,7 +109,7 @@ export default function HomePage() {
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-cover bg-[center_26%] opacity-25 scale-105"
-          style={{ backgroundImage: "url('/assets/advogadas.jpg')" }}
+          style={{ backgroundImage: "url('/assets/advogadas.webp')" }}
         />
         <div
           aria-hidden="true"

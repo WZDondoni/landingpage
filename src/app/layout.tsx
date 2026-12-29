@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -58,15 +59,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${serif.variable} ${monogram.variable} ${sans.variable}`}
       lang="pt-BR"
     >
-      <head>
-        {/* Google tag (gtag.js) — diretamente no <head>, sem iframe e sem GT-WPFJ9NN6 */}
-        <script
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`}
-        />
-        <script dangerouslySetInnerHTML={{ __html: gtagInitSnippet }} />
-      </head>
       <body className="bg-canvas text-ink font-sans antialiased selection:bg-gold-champagne selection:text-bordo-dark pb-24 sm:pb-0">
+        {/* Google tag (gtag.js) — carregado após interatividade para priorizar a dobra inicial */}
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-gtag-init" strategy="afterInteractive">
+          {gtagInitSnippet}
+        </Script>
         <a className="skip-link" href="#conteudo-principal">
           Pular para o conteúdo principal
         </a>
