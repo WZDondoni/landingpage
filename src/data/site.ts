@@ -21,6 +21,8 @@ export interface ServiceItem {
   number: string;
   title: string;
   description: string;
+  imageSrc: string;
+  imageAlt: string;
 }
 
 export interface StepItem {
@@ -160,30 +162,45 @@ export const SERVICES: ServiceItem[] = [
     title: "Aposentadoria por idade",
     description:
       "Verificação da idade, do tempo de contribuição urbano ou rural e das regras de transição aplicáveis ao seu histórico.",
+    imageSrc: "/assets/area-aposentadoria.jpg",
+    imageAlt:
+      "Casal idoso brasileiro sereno tomando café da manhã em terraço iluminado simbolizando tranquilidade na aposentadoria por idade",
   },
   {
     number: "02",
     title: "Revisão de valores",
     description:
       "Conferência técnica da carta de concessão e de contribuições ou períodos trabalhados que possam não ter entrado no cálculo do INSS.",
+    imageSrc: "/assets/area-revisao.jpg",
+    imageAlt:
+      "Caneta clássica sobre documentos em papel creme sobre pedra travertino simbolizando revisão técnica de cálculo",
   },
   {
     number: "03",
     title: "Benefício negado",
     description:
       "Análise do motivo do indeferimento automático ou administrativo do INSS para orientar sobre recurso ou medida judicial cabível.",
+    imageSrc: "/assets/area-beneficio-negado.jpg",
+    imageAlt:
+      "Balança da Justiça em latão escovado ao lado de livros jurídicos e dossiê de recurso amarrado com fita bordô",
   },
   {
     number: "04",
     title: "BPC / LOAS",
     description:
       "Orientação sobre os requisitos legais do benefício assistencial para idosos a partir de 65 anos ou pessoas com deficiência.",
+    imageSrc: "/assets/area-bpc-loas.jpg",
+    imageAlt:
+      "Poltrona de couro caramelo com manta creme em ambiente sereno e iluminado simbolizando acolhimento e proteção",
   },
   {
     number: "05",
     title: "Auxílios do INSS",
     description:
       "Esclarecimentos sobre pedidos, prorrogações ou cessação de auxílio por incapacidade temporária e demais benefícios previdenciários.",
+    imageSrc: "/assets/area-auxilios.jpg",
+    imageAlt:
+      "Pasta de documentos em linho sobre mesa de pedra travertino com luminária dourada suave",
   },
 ];
 

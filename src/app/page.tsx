@@ -1,10 +1,10 @@
-import { EditorialWhatsAppTrigger } from "@/components/EditorialActionLink";
 import { FaqSection } from "@/components/FaqSection";
 import { Hero } from "@/components/Hero";
 import { PartnersSection } from "@/components/PartnersSection";
 import { Reveal } from "@/components/Reveal";
 import { RightsSimulator } from "@/components/RightsSimulator";
-import { HOW_IT_WORKS, SERVICES, SITE } from "@/data/site";
+import { ServicesGallerySection } from "@/components/ServicesGallerySection";
+import { HOW_IT_WORKS, SITE } from "@/data/site";
 
 export default function HomePage() {
   return (
@@ -50,101 +50,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Bloco escuro ÁREAS DE ATUAÇÃO com numeração serifada grande (ref. vídeo 00:07) */}
-      <section
-        className="w-full bg-bordo-dark text-paper py-20 md:py-28 border-b border-gold-imperial/25"
-        id="servicos"
-      >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <Reveal>
-            <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16 space-y-3">
-              <p className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.28em] text-gold-champagne/90">
-                Direito Previdenciário
-              </p>
-              <h2 className="font-monogram font-medium uppercase tracking-[0.05em] leading-[1.12] text-[32px] sm:text-[44px] text-white">
-                Áreas{" "}
-                <span className="font-serif italic lowercase font-normal tracking-normal text-gold-champagne">
-                  de
-                </span>{" "}
-                Atuação
-              </h2>
-              <p className="text-[18px] text-white/85 max-w-[48ch] mx-auto">
-                Orientação previdenciária individualizada para benefícios do
-                INSS, no campo e na cidade.
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
-            {SERVICES.map((service, idx) => (
-              <Reveal delayMs={idx * 70} key={service.number}>
-                <article className="group h-full flex flex-col justify-between bg-bordo-velvet/90 border border-gold-imperial/25 hover:border-gold-imperial/60 p-7 sm:p-8 transition-all duration-300 hover:-translate-y-1">
-                  <div>
-                    <div className="flex items-end justify-between border-b border-gold-imperial/20 pb-5 mb-6">
-                      <span
-                        aria-hidden="true"
-                        className="font-serif text-[56px] sm:text-[64px] leading-[0.8] font-normal text-gold-champagne/25 group-hover:text-gold-champagne/45 transition-colors duration-300 select-none"
-                      >
-                        {service.number}
-                      </span>
-                      <span className="text-[12px] font-semibold uppercase tracking-[0.22em] text-gold-champagne/80">
-                        INSS
-                      </span>
-                    </div>
-
-                    <h3 className="font-monogram text-[21px] sm:text-[23px] font-medium uppercase tracking-[0.04em] text-white leading-snug">
-                      {service.title}
-                    </h3>
-                    <p className="mt-3.5 text-[17px] text-white/85 leading-relaxed">
-                      {service.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-7 pt-5 border-t border-gold-imperial/15">
-                    <EditorialWhatsAppTrigger
-                      label="Solicitar orientação"
-                      variant="dark-link"
-                    />
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-
-            {/* 6º cartão equilibrando o grid 3x2 com convite direto ao Simulador */}
-            <Reveal delayMs={SERVICES.length * 70}>
-              <div className="h-full flex flex-col justify-between bg-bordo border border-gold-imperial/40 p-7 sm:p-8">
-                <div>
-                  <p className="text-[12px] font-semibold uppercase tracking-[0.26em] text-gold-champagne">
-                    Não sabe por onde começar?
-                  </p>
-                  <h3 className="mt-4 font-serif text-[28px] sm:text-[30px] font-normal text-white leading-snug">
-                    Organize sua situação em menos de 1 minuto
-                  </h3>
-                  <p className="mt-3.5 text-[17px] text-white/85 leading-relaxed">
-                    Use o Simulador de Direitos acima ou chame diretamente a
-                    equipe do seu estado pelo WhatsApp.
-                  </p>
-                </div>
-
-                <div className="mt-7 pt-5 border-t border-gold-imperial/25 flex flex-col gap-3">
-                  <a
-                    className="group inline-flex items-center gap-2.5 text-[13px] font-semibold uppercase tracking-[0.2em] text-gold-champagne hover:text-white transition-colors duration-200"
-                    href="#simulador"
-                  >
-                    <span>Ir para o Simulador</span>
-                    <span
-                      aria-hidden="true"
-                      className="text-gold-imperial transition-transform duration-300 group-hover:translate-x-1.5"
-                    >
-                      →
-                    </span>
-                  </a>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      {/* 5. Galeria editorial fotográfica ÁREAS DE ATUAÇÃO (ref. vídeo 00:07 / Opção 2) */}
+      <ServicesGallerySection />
 
       {/* 6. Seção clara COMO FUNCIONA em 3 colunas editoriais com título misto (ref. vídeo 00:08–00:09) */}
       <section
