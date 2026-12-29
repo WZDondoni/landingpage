@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#673335"/>
+      <stop offset="100%" stop-color="#4A1521"/>
+    </linearGradient>
+    <linearGradient id="goldTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E4C878"/>
+      <stop offset="50%" stop-color="#C29C42"/>
+      <stop offset="100%" stop-color="#E9D087"/>
+    </linearGradient>
+    <linearGradient id="goldStem" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8CE82"/>
+      <stop offset="55%" stop-color="#BD973D"/>
+      <stop offset="100%" stop-color="#9A7624"/>
+    </linearGradient>
+    <linearGradient id="goldLower" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#CCA84D"/>
+      <stop offset="50%" stop-color="#EAD28B"/>
+      <stop offset="100%" stop-color="#A8842E"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="11.5" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-opacity="0.45"/>
+  <g transform="translate(16 12) scale(0.32)">
+    <rect x="0" y="0" width="100" height="19" fill="url(#goldTop)"/>
+    <polygon points="0,28 68,28 68,47 20,47 20,104 0,124" fill="url(#goldStem)"/>
+    <polygon points="0,124 20,104 80,104 80,82 40,82 40,63 100,63 100,124" fill="url(#goldLower)"/>
+  </g>
+</svg>

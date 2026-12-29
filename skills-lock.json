@@ -1,10 +1,66 @@
 {
   "skills": {
+    "animate": {
+      "commit": "7e5eb56feb2dd573f890e1b7b34748af43d58263",
+      "computedHash": "e7202e825e71ff830ae37daaafda62ea561ce7f080938284b9ceec0ab401ba55",
+      "skillPath": "plugins/animate/skills/animate/SKILL.md",
+      "source": "cth9191/animate",
+      "sourceType": "github"
+    },
+    "awwwards": {
+      "commit": "9532295aa6e02a84225c5f41dcbe81386e8e1ca6",
+      "computedHash": "9ca61df22f9961f50abd7e8b149aa169524304cfbfaa99a0779d440a871e12e5",
+      "skillPath": "awwwards/SKILL.md",
+      "source": "juliobsz/skills",
+      "sourceType": "github"
+    },
+    "blender-by-parts": {
+      "commit": "23c7eebd0b5b8d4ea537b1492a5c4a9c7f304470",
+      "computedHash": "e451177d3e1ee4582a006909cd602270be45f47defad20aef85edc19b1784d25",
+      "skillPath": "skills/blender-by-parts/SKILL.md",
+      "source": "cth9191/blender-to-web",
+      "sourceType": "github"
+    },
+    "blender-to-web": {
+      "commit": "23c7eebd0b5b8d4ea537b1492a5c4a9c7f304470",
+      "computedHash": "234380e78676d7647138781ccf14b611b722e3c9daea9ba7db6b30329975634a",
+      "skillPath": "skills/blender-to-web/SKILL.md",
+      "source": "cth9191/blender-to-web",
+      "sourceType": "github"
+    },
+    "blueprint": {
+      "commit": "2d3463e42de902bef64157fdfb0dc1d09790b740",
+      "computedHash": "f3a8064d30cfc203a3753091bd82327528caa695c1146a13646412126ec0d90a",
+      "skillPath": "SKILL.md",
+      "source": "Nyxera0x/blueprint",
+      "sourceType": "github"
+    },
+    "clone-site": {
+      "commit": "f01d396b64afa07870c6fc6757a35b92993791e2",
+      "computedHash": "a01670e6f9e9f61c734d13fb66298c1a05c9a36efbfd7ef7665588721fa90548",
+      "skillPath": "skills/clone-site/SKILL.md",
+      "source": "cth9191/site-clone",
+      "sourceType": "github"
+    },
     "design-md": {
       "commit": "15545974e710467808243266def9f8e6184a3678",
       "computedHash": "95f2ea6e87374c9a24e87423218e573d7622790cb9efa9401f90fb70e58ab861",
       "skillPath": "plugins/stitch-utilities/skills/design-md/SKILL.md",
       "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "design-taste-frontend": {
+      "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "computedHash": "885144af31d84c86a175239f5afed5a1873440fb5238efd2c8ea100b48f9d445",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github"
+    },
+    "dom-clone": {
+      "commit": "f01d396b64afa07870c6fc6757a35b92993791e2",
+      "computedHash": "8013b4781be50881f2572ef33533781063418f6fa4e6a75d9532ce7def500977",
+      "skillPath": "skills/dom-clone/SKILL.md",
+      "source": "cth9191/site-clone",
       "sourceType": "github"
     },
     "enhance-prompt": {
@@ -14,11 +70,46 @@
       "source": "google-labs-code/stitch-skills",
       "sourceType": "github"
     },
+    "hallmark": {
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "computedHash": "e5d4ee5cf0af2dcc81a23ef49b587fbfd71236ff9f9df9da12d3bf347e26e572",
+      "skillPath": "skills/hallmark/SKILL.md",
+      "source": "Nutlope/hallmark",
+      "sourceType": "github"
+    },
+    "impeccable": {
+      "commit": "e27f603ee6259fd7a7bc1429b9006a1bb3f16bca",
+      "computedHash": "b8aa2b17eacffd2d44122e1fe104c456d1998e3a8272a8ad33329980e9b2113a",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
+    "jury": {
+      "commit": "9532295aa6e02a84225c5f41dcbe81386e8e1ca6",
+      "computedHash": "1931964a5c1b9191e054fa3b252d346618d8beb93ca622d1c14fd85c450fe5a7",
+      "skillPath": "jury/SKILL.md",
+      "source": "juliobsz/skills",
+      "sourceType": "github"
+    },
+    "oil-motion": {
+      "commit": "e89f2344c6f532d3da2c71e66ddf84c801cc1662",
+      "computedHash": "66ffdc2a498ef1757a2ecf528d2bfe419066acaa9bf32e2333f3ed7dbaf938e9",
+      "skillPath": "SKILL.md",
+      "source": "oil-oil/oil-motion",
+      "sourceType": "github"
+    },
     "react-vite-dashboard": {
       "commit": "15545974e710467808243266def9f8e6184a3678",
       "computedHash": "5be56b58b304ecf02aba8a4d1598fa8d7afbbd04d0f21dec38a93609320b6f58",
       "skillPath": "plugins/stitch-build/skills/react-vite-dashboard/SKILL.md",
       "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "remix-site": {
+      "commit": "f01d396b64afa07870c6fc6757a35b92993791e2",
+      "computedHash": "850aa85affad3d0424bf090a185c1cfd190b70f336fd86965a8f00db016769e9",
+      "skillPath": "skills/remix-site/SKILL.md",
+      "source": "cth9191/site-clone",
       "sourceType": "github"
     },
     "remotion": {
@@ -33,6 +124,13 @@
       "computedHash": "d597f6e221bfc324a8d18068525b715139c16efc58298bb99f47dfc8748fcf0b",
       "skillPath": "plugins/stitch-build/skills/shadcn-ui/SKILL.md",
       "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "shader-extract": {
+      "commit": "f01d396b64afa07870c6fc6757a35b92993791e2",
+      "computedHash": "f0aa9ec16d9202972e592e8f77cbd38a8676f09371e36c426dc05271f739082c",
+      "skillPath": "skills/shader-extract/SKILL.md",
+      "source": "cth9191/site-clone",
       "sourceType": "github"
     },
     "site-md": {
@@ -103,6 +201,13 @@
       "computedHash": "1c3b46232a593582f079f5f4fd03eb0fca97e552708cdb50cd8f70d6bca9f4ea",
       "skillPath": "plugins/stitch-design/skills/upload-to-stitch/SKILL.md",
       "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "taste-copywriting": {
+      "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "computedHash": "a28154560b68fb4e0c659df38eee0569394133d0bb15ab16b6d527a295ed11b0",
+      "skillPath": "skills/taste-copywriting/SKILL.md",
+      "source": "Leonxlnx/taste-skill",
       "sourceType": "github"
     },
     "taste-design": {

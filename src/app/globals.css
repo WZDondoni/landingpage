@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Paleta oficial Ferreguete & Gregório (Bordô/Vinho-Violeta + Dourado Imperial sobre superfícies claras quentes) */
+  --color-canvas: #f5efe8;
+  --color-canvas-deep: #ece4db;
+  --color-blush: #faf4f5;
+  --color-paper: #ffffff;
+  --color-studio: #f5efe8;
+  --color-studio-card: #ebe2d8;
+
+  --color-bordo: #4a1521;
+  --color-bordo-dark: #340c15;
+  --color-bordo-marsala: #673336;
+  --color-bordo-hover: #692030;
+
+  --color-gold: #9b7419;
+  --color-gold-imperial: #d4af37;
+  --color-gold-champagne: #f5e8c7;
+
+  --color-whatsapp: #1b7a43;
+  --color-whatsapp-hover: #146235;
+
+  --color-ink: #1c1719;
+  --color-ink-muted: #4a3f43;
+  --color-rule: #e2d4d7;
+  --color-quote: #dfd0d4;
+
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-monogram: var(--font-monogram), Georgia, serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+/* Textura arquitetônica sutil inspirada nas referências de estúdio/pedra clara */
+.hero-studio-surface {
+  background-color: var(--color-studio);
+  background-image:
+    linear-gradient(108deg, rgba(74, 21, 33, 0.032) 1px, transparent 1px),
+    linear-gradient(18deg, rgba(74, 21, 33, 0.026) 1px, transparent 1px);
+  background-size: 280px 280px;
+}
+
+/* Transição calma de entrada entre passos do Simulador */
+@keyframes stepEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.step-enter {
+  animation: stepEnter 0.22s ease-out both;
+}
+
+/* Foco visível imediato e de alto contraste para teclado e 53+ */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--color-bordo);
+  outline-offset: 2px;
+}
+
+/* Link de pular para o conteúdo (acessibilidade) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--color-bordo);
+  color: var(--color-paper);
+  padding: 12px 20px;
+  font-weight: 600;
+  border-radius: 0 0 8px 0;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .step-enter {
+    animation: none;
+  }
+}
